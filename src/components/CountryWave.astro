@@ -1,0 +1,59 @@
+---
+/** Türkiye on one map: which cities have reached akşam (or imsak), and which are next. */
+import { cities } from '../data/cities.ts';
+import provinces from '../data/provinces.json';
+import { MAP_HEIGHT, MAP_WIDTH, toMapPoint } from '../lib/geo.ts';
+import type { City } from '../lib/types.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  city: City;
+}
+const { city } = Astro.props;
+const shapes = provinces as Record<string, string>;
+// The current city is drawn last, so its outline is not covered by its neighbours.
+const drawOrder = [...cities.filter((c) => c !== city), city];
+const here = toMapPoint(city.lat, city.lng);
+---
+
+<section class="section" id="turkiye">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="wave-title">Türkiye'de akşam</h2>
+      <p class="lead" id="wave-status" aria-live="off">81 ilin vakitleri yükleniyor…</p>
+    </div>
+
+    {/* The ordered list below holds the same links, so the map is hidden from assistive technology. */}
+    <div class="map" id="map" aria-hidden="true">
+      <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}>
+        {drawOrder.map((c) => (
+          <a href={`/${c.slug}`} tabindex="-1">
+            <path class:list={['province', { here: c === city }]} data-plate={c.plate} d={shapes[c.plate]} />
+          </a>
+        ))}
+      </svg>
+      <span class="map-label" style={`left:${((here.x / MAP_WIDTH) * 100).toFixed(2)}%;top:${((here.y / MAP_HEIGHT) * 100).toFixed(2)}%`}>
+        {city.name}
+      </span>
+      <span class="map-label hover num" id="map-hover" hidden></span>
+    </div>
+
+    <div class="wave-controls" id="wave-controls" hidden>
+      <button class="button" type="button" id="wave-play"><Icon name="play" /> Oynat</button>
+      <div class="wave-scale">
+        <input type="range" id="wave-range" step="1" aria-label="Haritadaki saat" />
+        <div class="wave-ends num"><span id="wave-first"></span><span id="wave-last"></span></div>
+      </div>
+      <button class="button" type="button" id="wave-live" disabled>Şimdi</button>
+    </div>
+
+    <div class="problem" id="wave-error" role="alert" hidden>
+      <p>Diğer illerin vakitleri yüklenemedi. İnternet bağlantını kontrol et.</p>
+      <button class="button" type="button" id="wave-retry">Tekrar dene</button>
+    </div>
+
+    <div class="wave-list" id="wave-list" role="group" aria-label="İller, vakit sırasına göre" tabindex="0">
+      {Array.from({ length: 14 }, () => <span class="skeleton" />)}
+    </div>
+  </div>
+</section>

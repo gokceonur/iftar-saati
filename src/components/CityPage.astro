@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { formatDate, formatTime, locative } from '../lib/format.ts';
+import { DEFAULT_CITY, cityTimes, ramadan } from '../lib/site.ts';
+import { dayTimes } from '../lib/times.ts';
+import type { City } from '../lib/types.ts';
+import { cities } from '../data/cities.ts';
+import CountryWave from './CountryWave.astro';
+import Dialogs from './Dialogs.astro';
+import Hero from './Hero.astro';
+import Notes from './Notes.astro';
+import RamadanMonth from './RamadanMonth.astro';
+import Timetable from './Timetable.astro';
+
+interface Props {
+  city: City;
+  /** The start page shows the default city until the visitor picks one. */
+  isHome?: boolean;
+}
+const { city, isHome = false } = Astro.props;
+
+const times = cityTimes(city);
+const firstDay = dayTimes(times, ramadan.start)!;
+const year = ramadan.gregorianYear;
+const title = isHome
+  ? `İftar Saati ${year}: 81 il için iftar geri sayımı ve imsakiye`
+  : `${city.name} İftar Saati ${year}: Ramazan imsakiyesi ve geri sayım`;
+const description = isHome
+  ? `81 il için canlı iftar ve sahur geri sayımı. Ramazan ${year}, ${formatDate(ramadan.start, 'day')} günü başlıyor. Diyanet imsakiyesi, takvime ekleme ve yazdırma.`
+  : `${locative(city.name)} ilk iftar ${formatDate(ramadan.start, 'day')} günü saat ${formatTime(firstDay.aksam)}. ${ramadan.length} günlük Diyanet imsakiyesi, canlı iftar ve sahur geri sayımı.`;
+const canonical = new URL(isHome ? '/' : `/${city.slug}`, Astro.site).href;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: 'tr',
+  isPartOf: { '@type': 'WebSite', name: 'İftar Saati', url: new URL('/', Astro.site).href },
+  about: { '@type': 'City', name: city.name, geo: { '@type': 'GeoCoordinates', latitude: city.lat, longitude: city.lng } },
+};
+// Older versions saved the Diyanet id of the city, so the start page understands both.
+const slugById = Object.fromEntries(cities.map((c) => [c.id, c.slug]));
+---
+
+<Layout {title} {description} {canonical} {structuredData}>
+  {isHome && (
+    <script is:inline slot="head" define:vars={{ slugById, defaultSlug: DEFAULT_CITY.slug }}>
+      try {
+        const saved = localStorage.getItem('iftar-saati-city');
+        const slug = slugById[saved] ?? (Object.values(slugById).includes(saved) ? saved : defaultSlug);
+        if (slug !== defaultSlug) location.replace('/' + slug + location.hash);
+      } catch {}
+    </script>
+  )}
+  <a class="skip-link" href="#turkiye">Geri sayımı geç</a>
+  <main>
+    <Hero {city} />
+    <CountryWave {city} />
+    <RamadanMonth />
+    <Timetable {city} />
+    <Notes {city} />
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <p>Vakitler Diyanet İşleri Başkanlığı'nın takviminden alınmıştır.</p>
+      <p>İl sınırları: Natural Earth</p>
+    </div>
+  </footer>
+  <Dialogs {city} />
+  <script is:inline type="application/json" id="page-data" set:html={JSON.stringify({ slug: city.slug, isHome, times })} />
+  <script>
+    import '../client/app.ts';
+  </script>
+</Layout>

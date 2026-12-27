@@ -1,45 +1,63 @@
 ---
-interface Props {
-  title?: string;
-  description?: string;
-}
+import fontUrl from '../assets/fonts/archivo-tr.woff2?url';
+import '../styles/base.css';
+import '../styles/hero.css';
+import '../styles/wave.css';
+import '../styles/ramadan.css';
+import '../styles/dialogs.css';
+import '../styles/print.css';
 
-const {
-  title = 'İftar Saati - Ramazan 2026 İftar ve Sahur Vakitleri',
-  description = '81 il için canlı iftar ve sahur geri sayımı, namaz vakitleri tablosu. Ramazan 1447 / 2026.',
-} = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  structuredData?: object;
+}
+const { title, description, canonical, structuredData } = Astro.props;
+const image = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0f1117" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
 
-    <!-- Open Graph -->
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <script is:inline>
+      // Runs before the first paint, so a saved theme never flashes.
+      document.documentElement.classList.remove('no-js');
+      try {
+        const theme = localStorage.getItem('iftar-saati-theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <slot name="head" />
+
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#070b1a" />
+    <meta name="format-detection" content="telephone=no" />
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
-
-    <!-- Preconnect to font CDN -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <title>{title}</title>
+    <meta property="og:site_name" content="İftar Saati" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="İftar Saati: 81 il için iftar ve imsak saatleri" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
   </head>
   <body>
     <slot />
   </body>
 </html>
-
-<style is:global>
-  @import '../styles/global.css';
-</style>

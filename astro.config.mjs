@@ -3,11 +3,8 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://iftarsaati.gokceonur.com',
-  vite: {
-    json: {
-      // Import full JSON objects rather than named exports
-      namedExports: false,
-      stringify: false,
-    },
-  },
+  trailingSlash: 'never',
+  // GitHub Pages serves ankara.html for /ankara without a redirect.
+  build: { format: 'file' },
+  prefetch: { defaultStrategy: 'hover', prefetchAll: true },
 });

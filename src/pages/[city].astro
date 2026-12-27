@@ -1,0 +1,11 @@
+---
+import CityPage from '../components/CityPage.astro';
+import { cities } from '../data/cities.ts';
+
+export function getStaticPaths() {
+  return cities.map((city) => ({ params: { city: city.slug }, props: { city } }));
+}
+const { city } = Astro.props;
+---
+
+<CityPage {city} />

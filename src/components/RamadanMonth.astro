@@ -1,0 +1,44 @@
+---
+/** The month of Ramadan as 29 or 30 moons, laid out by weekday, and the next holy days. */
+import { addDays, weekday } from '../lib/clock.ts';
+import { formatDate } from '../lib/format.ts';
+import { ramadan } from '../lib/site.ts';
+import { KADIR_GECESI_DAY } from '../lib/timetable.ts';
+import Moon from './Moon.astro';
+
+const days = Array.from({ length: ramadan.length }, (_, i) => ({ day: i + 1, date: addDays(ramadan.start, i) }));
+const mondayFirst = (date: string) => ((weekday(date) + 6) % 7) + 1;
+---
+
+<section class="section" id="ramazan">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ramazan {ramadan.gregorianYear}</h2>
+      <p class="lead">
+        {formatDate(ramadan.start, 'day')} günü başlıyor, {formatDate(ramadan.end, 'day')} günü bitiyor. {ramadan.length} gün oruç.
+      </p>
+    </div>
+    <div class="ramadan-grid">
+      <div class="moons" id="moons">
+        {['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map((name) => <span class="weekday" aria-hidden="true">{name}</span>)}
+        {days.map(({ day, date }) => (
+          <a
+            class:list={['moon-day', { kadir: day === KADIR_GECESI_DAY }]}
+            href={`#gun-${day}`}
+            data-date={date}
+            style={day === 1 ? `grid-column:${mondayFirst(date)}` : undefined}
+          >
+            <Moon day={day} />
+            <span class="day num"><span class="sr-only">Ramazan günü </span>{day}</span>
+            <span class="date num">{Number(date.slice(8))} {formatDate(date, 'monthShort')}</span>
+            {day === KADIR_GECESI_DAY && <span class="sr-only">Kadir Gecesi</span>}
+          </a>
+        ))}
+      </div>
+      <div class="holy">
+        <h3>Yaklaşan günler</h3>
+        <ul id="holy-days"></ul>
+      </div>
+    </div>
+  </div>
+</section>

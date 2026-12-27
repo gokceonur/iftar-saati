@@ -1,0 +1,63 @@
+dialog {
+  margin: auto;
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.4);
+}
+dialog::backdrop { background: rgb(5 9 22 / 0.62); }
+dialog[open] { animation: rise var(--slow) var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+.sheet { width: min(560px, calc(100vw - 24px)); max-height: min(720px, calc(100dvh - 24px)); }
+.sheet[open] { display: flex; flex-direction: column; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s4) var(--s4) var(--s3) var(--s5); }
+.sheet-head h2 { font-size: 1.375rem; }
+.sheet-body { padding: 0 var(--s5) var(--s5); overflow-y: auto; overscroll-behavior: contain; }
+.sheet .button.icon-only { border-color: transparent; }
+
+/* City picker */
+.picker-tools { display: grid; gap: var(--s3); padding: 0 var(--s5) var(--s3); }
+.search { position: relative; }
+.search .icon { position: absolute; left: 14px; top: 14px; color: var(--ink-soft); pointer-events: none; }
+.search input { width: 100%; height: 48px; padding: 0 var(--s4) 0 44px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+.search input::placeholder { color: var(--ink-soft); opacity: 1; }
+.picker-status { font-size: 0.875rem; }
+.picker-status:empty { display: none; }
+.picker-status.error { color: var(--danger-ink); }
+.picker-list a { display: flex; align-items: center; gap: var(--s4); min-height: 48px; margin-inline: calc(-1 * var(--s3)); padding-inline: var(--s3); text-decoration: none; border-radius: var(--radius-small); }
+.picker-list a:hover, .picker-list a.first { background: var(--surface-raised); }
+.picker-list .plate { min-width: 2ch; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.picker-list [aria-current] { font-weight: 640; color: var(--gold-ink); }
+.picker-empty { padding-block: var(--s4); color: var(--ink-soft); }
+
+/* Calendar export */
+.choice { display: grid; gap: var(--s3); margin-block: var(--s4); border: 0; }
+.choice label { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--s3); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.choice label:has(:checked) { border-color: var(--gold-ink); background: var(--gold-wash); }
+.choice label:has(:focus-visible) { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
+.choice input { grid-row: span 2; align-self: center; width: 20px; height: 20px; accent-color: var(--gold-ink); outline: none; }
+.choice small { font-size: 0.875rem; color: var(--ink-soft); }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sheet-note { margin-top: var(--s4); font-size: 0.875rem; color: var(--ink-soft); }
+
+/* Table mode: a full screen countdown to put on the iftar table */
+.table-mode {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: #fff;
+  /* The bright horizon stays below the screen, because text runs down to the last line here. */
+  background: linear-gradient(var(--sky-top), var(--sky-middle) 80%, var(--sky-low) 170%);
+  border-radius: 0;
+}
+.table-mode[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.table-mode :focus-visible { outline-color: #fff; }
+.table-mode header, .table-mode footer { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s4) var(--gutter); }
+.table-mode .center { display: grid; place-content: center; justify-items: center; gap: var(--s4); padding-inline: var(--s4); text-align: center; }
+.table-mode .label { font-size: clamp(1.25rem, 3.4vw, 2.5rem); }
+.table-mode .count { margin: 0; font-size: min(23vw, 46dvh); font-stretch: 82%; }
+.table-mode .greeting { font-size: min(13vw, 30dvh); }
+.table-mode footer { flex-wrap: wrap; font-size: 0.875rem; }
