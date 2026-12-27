@@ -129,3 +129,5 @@ Referanslar: Lumy (güneş yörüngesi ve geri sayım), Apple Weather (ufuk çiz
 9. **Page transition denendi, çıkarıldı.** Ana sayfadaki yönlendirme ile çakışıp console'a hata yazıyordu.
 10. **Astro 7'ye geçildi.** Güvenlik uyarılarının çoğu Astro 5 ve Vite 6'dan geliyordu. Geçiş, type checker'ın bozuk bir dependency'sini de düzeltti.
 11. **Ayrı bir linter eklenmedi.** `astro check` strict TypeScript ile çalışıyor. Bu boyutta ikinci bir araç bakım yükü getirir.
+12. **Konum için ayrı sınır dosyası.** Haritadaki sade sınırlar kıyı ilçelerini dışarıda bırakıyordu. Detaylı sınırlar (68 KB) sadece "Konumumu kullan" denince yükleniyor.
+13. **"İmsaka" yerine "imsak vaktine".** "İmsaka" mı "imsake" mi olduğunu kesin bir kaynakla doğrulayamadım. Bu yazım tartışmasız.

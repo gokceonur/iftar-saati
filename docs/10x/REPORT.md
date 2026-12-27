@@ -72,7 +72,45 @@ Lighthouse (mobile profil, local server) aynı makinede şu sonucu verdi:
 - CI, deploy'dan önce type check, unit test, build ve browser test'lerini çalıştırıyor.
 - Astro 5'ten 7'ye geçildi. Kritik audit uyarısı kalmadı.
 
-@@TESTS@@
+Son çalıştırmanın çıktısı:
+
+```text
+$ npm run check
+Result (63 files): 0 errors, 0 warnings, 0 hints
+
+$ npm test
+Test Files  6 passed (6)
+     Tests  158 passed (158)
+
+$ npm run build
+84 page(s) built in 1.86s
+Complete!
+
+$ npm run test:e2e
+1 skipped   (klavye test'i mobile profilde atlanıyor)
+52 passed
+```
+
+Bunların dışında elle yapılan kontroller:
+
+- 81 il sayfası tek tek açıldı. Sayaç, tablo ve listedeki iftar saati data ile karşılaştırıldı, hepsi aynı.
+- Data, 7 ilde ikinci bir kaynakla (`ezanvakti.emushaf.net`) 189 gün karşılaştırıldı, fark yok.
+- 162 `.ics` dosyası bağımsız bir parser ile okundu. 7047 event'in saati doğru.
+- Site Safari'nin engine'i WebKit'te iPhone profiliyle gezildi.
+- Gerçek saatle, baştan sona bir kullanıcı turu yapıldı. Bulunan 5 sorun düzeltildi.
+- Kodu ayrı bir reviewer agent okudu. Bulduğu 12 bug düzeltildi, çoğuna test eklendi.
+
+### Review ve son turda bulunup düzeltilenler
+
+Bunlar yeni kodun hatalarıydı, eski sitede yoktu:
+
+- Alanya, Çeşme ve adalar gibi kıyı yerleri "Türkiye dışında" görünüyordu.
+- Başka bir ile bakmak, o ili kullanıcının ili olarak kaydediyordu.
+- iOS 16'da renkler bozulacaktı. Build artık bu sürüme göre CSS üretiyor.
+- Sunucu hatası, telefonda kayıtlı sayfanın yerine geçiyordu.
+- Sofra modu ekran okuyucuya kalan süreyi söylemiyordu.
+- Günlerce açık kalan sayfa ay sonunda eski tabloda kalıyordu.
+- Bayram gününde "Oruç süresi" yazıyordu.
 
 ## Kararlar
 
@@ -84,8 +122,10 @@ Gerekçeleriyle birlikte [PLAN.md](PLAN.md) içinde. En önemlileri:
 
 ## Bilinen eksikler
 
+- **Tuzla'da konum Kocaeli'yi açıyor.** Kullandığımız haritada bu sınır 1-2 km kayık. Kullanıcı ili elle seçebilir.
 - **İlçe yok.** Saatler il merkezi için. Uzak ilçelerde birkaç dakika fark olabilir, site bunu söylüyor.
-- **Data 31 Aralık 2027'de bitiyor.** Yeni yıl için `npm run fetch-data` çalıştırman gerekir. Adımlar README'de.
+- **Eski iPhone gerçek cihazda denenmedi.** iOS 16 için üretilen CSS kontrol edildi, ama o sürümde açılmadı.
+- **Data 31 Aralık 2027'de bitiyor.** Son akşam yatsıdan sonra site "vakit yok" der. Yeni yıl için `npm run fetch-data` çalıştırman gerekir. Adımlar README'de.
 - **Diyanet sayfası değişirse** script durur ve hata verir, parser'ı güncellemek gerekir.
 - **`robots.txt` okunamadı.** Diyanet'in güvenlik duvarı bu dosyayı vermedi, il sayfalarını normal verdi. 81 sayfa bir kez, 2 saniye arayla indirildi. Kullanım koşulları sende netleşmeli.
 - **Google Takvim** abonelikte dosyadaki hatırlatmaları almaz. Dialog bunu yazıyor.

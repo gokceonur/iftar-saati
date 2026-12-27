@@ -50,5 +50,5 @@ Bilinmesi gereken üç kural:
 ## Kaynaklar
 
 - Vakitler: [Diyanet İşleri Başkanlığı](https://namazvakitleri.diyanet.gov.tr)
-- İl sınırları: [Natural Earth](https://www.naturalearthdata.com), public domain. `mapshaper` ile %14'e sadeleştirildi.
+- İl sınırları: [Natural Earth](https://www.naturalearthdata.com), public domain. `mapshaper` ile sadeleştirildi: harita için %14, konum için %40.
 - Font: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License. Yalnız Türkçe karakterleri içeren bir subset.
