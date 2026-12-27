@@ -33,6 +33,14 @@ const image = new URL('/og.png', Astro.site);
         const theme = localStorage.getItem('iftar-saati-theme');
         if (theme) document.documentElement.dataset.theme = theme;
       } catch {}
+      // A rough daytime sky. The real one, from the times of the city, replaces it a moment later.
+      const hour = (Date.now() / 3_600_000 + 3) % 24;
+      if (hour > 7.5 && hour < 17) {
+        const { style } = document.documentElement;
+        style.setProperty('--sky-top', '#154380');
+        style.setProperty('--sky-middle', '#28619f');
+        style.setProperty('--sky-low', '#8eb9d8');
+      }
     </script>
     <slot name="head" />
 

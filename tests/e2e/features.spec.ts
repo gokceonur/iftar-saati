@@ -92,6 +92,28 @@ test.describe('country map', () => {
     await expect(page.locator('.wave-list a')).toHaveCount(81);
     await expect(page.locator('#wave-error')).toBeHidden();
   });
+
+  test('loads by itself when the connection returns', async ({ page }) => {
+    let online = false;
+    await page.route('**/data/turkiye/*.json', (route) => (online ? route.continue() : route.abort()));
+    await openAt(page, '/istanbul', NOW);
+    await expect(page.locator('#wave-error')).toBeVisible();
+    online = true;
+    await page.evaluate(() => dispatchEvent(new Event('online')));
+    await expect(page.locator('.wave-list a')).toHaveCount(81);
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the page is still a complete timetable', async ({ page }) => {
+    await page.goto('/ankara');
+    await expect(page.locator('#table-body tr')).toHaveCount(29);
+    await expect(page.getByText('Canlı geri sayım için JavaScript gerekiyor.')).toBeVisible();
+    for (const id of ['count', 'open-picker', 'wave-list', 'print']) await expect(page.locator(`#${id}`)).toBeHidden();
+    await expect(page.locator('#city-index a')).toHaveCount(81);
+  });
 });
 
 test.describe('timetable', () => {

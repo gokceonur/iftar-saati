@@ -30,6 +30,9 @@ export class CountryWave {
 
   constructor(private readonly city: City, private readonly publishedMonths: string[]) {
     byId('wave-retry').addEventListener('click', () => this.load());
+    addEventListener('online', () => {
+      if (!this.data && this.loadedMonth) void this.load();
+    });
     byId('wave-live').addEventListener('click', () => this.showLive());
     byId('wave-play').addEventListener('click', () => (this.animation ? this.stop() : this.play()));
     byId('wave-play').hidden = prefersReducedMotion();

@@ -23,8 +23,12 @@
   );
 }
 .sky :focus-visible { outline-color: #fff; }
+/* Without JavaScript the page is a plain timetable with links to the cities. */
 .no-js .hero { min-height: 0; }
-.no-js :is(.sun-path, .count, .count-label, .count-foot, .facts, .vakits, .bar-actions) { display: none; }
+.no-js :is(.sun-path, .count, .count-label, .count-foot, .facts, .vakits, .bar-actions, .holy, .table-tools, .wave-list, #wave-status) { display: none; }
+.no-js .sky { padding-bottom: var(--s7); }
+:root:not(.no-js) .no-js-note { display: none; }
+.no-js-note { margin-top: var(--s4); }
 
 /* Header */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding-block: var(--s4); }
@@ -36,7 +40,6 @@
   background: rgb(8 14 34 / 0.34);
   border-color: rgb(255 255 255 / 0.24);
 }
-.glass:hover { background: rgb(8 14 34 / 0.58); border-color: rgb(255 255 255 / 0.55); }
 
 /* Countdown and facts */
 .hero-main {
@@ -66,6 +69,9 @@
 .count-target { font-size: var(--t-lead); font-weight: 560; font-variant-numeric: tabular-nums; }
 .hero-note { max-width: 44ch; }
 .hero-note:empty { display: none; }
+
+.count { transition: opacity var(--slow); }
+[data-mode='loading'] :is(.count, .vakit .time) { opacity: 0.3; }
 
 /* The minutes after iftar */
 .greeting { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 640; line-height: 0.96; letter-spacing: -0.03em; }
@@ -97,7 +103,7 @@
 }
 .sun-dot.below { width: 14px; height: 14px; background: var(--bg); border: 3px solid var(--ink-soft); box-shadow: none; }
 
-.stars { position: absolute; inset: 0; width: 100%; height: 90%; opacity: var(--stars, 1); transition: opacity 1s; pointer-events: none; }
+.stars { position: absolute; inset: 0; width: 100%; height: 90%; opacity: var(--stars, 0); transition: opacity 1s; pointer-events: none; }
 .sky > .wrap { position: relative; }
 
 /* The six vakits stand on the ground */

@@ -16,7 +16,7 @@ const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 const stars = Array.from({ length: 90 }, () => ({ x: random() * 1440, y: random() * 480, r: 0.5 + random() ** 3 * 1.1, opacity: 0.35 + random() * 0.6 }));
 ---
 
-<section class="hero" id="hero" data-mode="vakit" aria-label={`${city.name} geri sayım`}>
+<section class="hero" id="hero" data-mode="loading" aria-label={`${city.name} geri sayım`}>
   <div class="sky">
   <svg class="stars" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
     {stars.map((s) => <circle cx={s.x.toFixed(0)} cy={s.y.toFixed(0)} r={s.r.toFixed(1)} fill="#fff" opacity={s.opacity.toFixed(2)} />)}
@@ -56,7 +56,7 @@ const stars = Array.from({ length: 90 }, () => ({ x: random() * 1440, y: random(
         <button class="button glass" type="button" id="open-table-mode"><Icon name="expand" /> Sofra modu</button>
         <a class="button glass" id="official-link" href={`https://namazvakitleri.diyanet.gov.tr/tr-TR/${city.id}`} rel="noopener" hidden>Diyanet'in {city.name} sayfası</a>
       </div>
-      <noscript><p class="hero-note">Canlı geri sayım için JavaScript gerekiyor. Ramazan imsakiyesi aşağıda.</p></noscript>
+      <p class="no-js-note">Canlı geri sayım için JavaScript gerekiyor. Ramazan imsakiyesi aşağıda.</p>
     </div>
 
     <dl class="facts" id="facts">

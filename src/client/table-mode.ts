@@ -72,7 +72,10 @@ export class TableMode {
 
   private async keepScreenOn(): Promise<void> {
     try {
-      this.wakeLock = await navigator.wakeLock.request('screen');
+      const lock = await navigator.wakeLock.request('screen');
+      // The visitor may have closed the dialog while the browser was deciding.
+      if (!this.dialog.open) return void lock.release();
+      this.wakeLock = lock;
       setText(byId('wake-status'), 'Ekran açık kalacak.');
     } catch {
       setText(byId('wake-status'), 'Bu cihazda ekran kendiliğinden kapanabilir.');

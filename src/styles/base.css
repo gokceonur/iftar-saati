@@ -27,7 +27,7 @@
   --map-early: light-dark(#a9b8d6, #3d4c76);
   --map-late: light-dark(#ccd5e7, #222c48);
 
-  /* The sky of the current minute, set by src/client/hero.ts */
+  /* The sky of the current minute, set by src/client/hero.ts. A script in the head sets a first guess. */
   --sky-top: #070b1a;
   --sky-middle: #0c1430;
   --sky-low: #18224a;
@@ -143,12 +143,16 @@ svg { display: block; }
   border-radius: var(--pill);
   transition: background var(--fast), border-color var(--fast);
 }
-.button:hover { background: var(--surface-raised); border-color: var(--ink-soft); }
 .button:active { transform: scale(0.98); }
 .button.primary { color: var(--on-gold); background: var(--gold); border-color: var(--gold); }
-.button.primary:hover { background: color-mix(in oklab, var(--gold), white 18%); }
 .button.icon-only { width: 44px; padding: 0; }
 .button:disabled { opacity: 0.55; cursor: default; }
+/* On touch screens a hover style would stay after the tap. */
+@media (hover: hover) {
+  .button:hover:enabled, a.button:hover { background: var(--surface-raised); border-color: var(--ink-soft); }
+  .button.primary:hover:enabled, a.button.primary:hover { background: color-mix(in oklab, var(--gold), white 18%); }
+  .button.glass:hover:enabled, a.button.glass:hover { background: rgb(8 14 34 / 0.58); border-color: rgb(255 255 255 / 0.55); }
+}
 
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -173,9 +177,6 @@ svg { display: block; }
   .section-head { margin-bottom: var(--s5); }
 }
 
-@view-transition { navigation: auto; }
-
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
