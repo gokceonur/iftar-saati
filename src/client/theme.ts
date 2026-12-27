@@ -8,7 +8,11 @@ export function setupTheme(): void {
   const button = byId('theme-toggle');
   const icons = button.querySelectorAll('svg');
 
+  // Kept here and not read from storage, because storage can be blocked.
+  let current = savedTheme();
+
   const apply = (theme: Theme) => {
+    current = theme;
     if (theme === 'auto') delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = theme;
     button.setAttribute('aria-label', LABELS[theme]);
@@ -16,9 +20,9 @@ export function setupTheme(): void {
     icons.forEach((icon, i) => icon.toggleAttribute('hidden', ORDER[i] !== theme));
   };
 
-  apply(savedTheme());
+  apply(current);
   button.addEventListener('click', () => {
-    const next = ORDER[(ORDER.indexOf(savedTheme()) + 1) % ORDER.length];
+    const next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
     saveTheme(next);
     apply(next);
   });

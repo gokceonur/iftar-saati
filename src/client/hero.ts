@@ -63,7 +63,7 @@ function textsFor(moment: Moment, city: City, minutes: number): Texts {
     case 'iftar-now':
       return { label: `${locative(city.name)} iftar vakti girdi`, target: `İftar ${time}`, note: note || 'Allah kabul etsin.', greeting: 'Hayırlı iftarlar' };
     case 'imsak':
-      return { label: 'İmsaka kalan süre', target: `Sahur bitişi ${time}`, note };
+      return { label: TIME_LEFT_UNTIL.imsak, target: `Sahur bitişi ${time}`, note };
     default:
       return { label: TIME_LEFT_UNTIL[target.vakit], target: `${VAKIT_NAMES[target.vakit]} ${time}`, note };
   }
@@ -172,7 +172,7 @@ export class Hero {
     const yesterday = dayTimes(this.data, addDays(today, -1));
     const change = yesterday && length - (yesterday.aksam - yesterday.imsak);
     // Nobody fasts on a bayram, so the page must not call it a fast.
-    setText(byId('fast-label'), moment.bayram ? 'İmsaktan akşama' : 'Oruç süresi');
+    setText(byId('fast-label'), moment.bayram ? 'İmsak akşam arası' : 'Oruç süresi');
     setText(byId('fast-length'), formatDuration(length));
     setText(byId('fast-change'), change === undefined ? '' : change === 0 ? 'dünle aynı' : `dünden ${Math.abs(change)} dk ${change > 0 ? 'uzun' : 'kısa'}`);
 

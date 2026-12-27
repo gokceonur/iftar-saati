@@ -60,6 +60,9 @@
 
   --gutter: clamp(16px, 4vw, 40px);
   --page: 1160px;
+  /* On a phone held sideways the text stays clear of the camera. */
+  --edge-left: max(var(--gutter), env(safe-area-inset-left));
+  --edge-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 :root[data-theme='light'] { color-scheme: light; }
@@ -99,7 +102,7 @@ svg { display: block; }
   border-radius: var(--radius-small);
 }
 
-.wrap { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--edge-left) var(--edge-right); }
 .section { padding-block: var(--s8); }
 .section + .section { border-top: 1px solid var(--line); }
 .section-head { display: grid; gap: var(--s2); margin-bottom: var(--s6); }

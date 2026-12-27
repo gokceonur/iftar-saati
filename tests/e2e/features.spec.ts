@@ -49,6 +49,33 @@ test.describe('city picker', () => {
     await expect(page).toHaveURL(/\/kocaeli$/);
   });
 
+  test('looking at another city from the start page does not make it the saved one', async ({ page }) => {
+    await openAt(page, '/', NOW);
+    await page.locator('.wave-list a', { hasText: 'Iğdır' }).click();
+    await expect(page).toHaveURL(/\/igdir$/);
+    await expect(page.getByRole('button', { name: 'Varsayılan ilim yap' })).toBeVisible();
+    await page.goto('/');
+    await expect(page.locator('h1')).toContainText('İstanbul');
+  });
+
+  test('ignores a location that arrives after the dialog was closed', async ({ page }) => {
+    await page.addInitScript(() => {
+      navigator.geolocation.getCurrentPosition = (success) => {
+        (window as never as { answer: () => void }).answer = () => success({ coords: { latitude: 39.9, longitude: 32.8 } } as GeolocationPosition);
+      };
+    });
+    await openAt(page, '/', NOW);
+    await page.getByRole('button', { name: 'İl seç' }).click();
+    await page.getByRole('button', { name: 'Konumumu kullan' }).click();
+    await page.keyboard.press('Escape');
+    const borders = page.waitForResponse('**/data/il-sinirlari.json');
+    await page.evaluate(() => (window as never as { answer: () => void }).answer());
+    await borders;
+    await expect(page.locator('#locate')).toBeEnabled();
+    await expect(page).toHaveURL(/\/$/);
+    expect(await page.evaluate(() => localStorage.getItem('iftar-saati-city'))).toBeNull();
+  });
+
   test('explains when the visitor is abroad or refuses', async ({ page, context }) => {
     await openAt(page, '/', NOW);
     await page.getByRole('button', { name: 'İl seç' }).click();
@@ -131,6 +158,19 @@ test.describe('timetable', () => {
     await expect(page.locator('#table-body tr')).toHaveCount(29);
   });
 
+  test('a page that stays open follows the month and the end of Ramadan', async ({ page }) => {
+    await openAt(page, '/istanbul', '2027-03-08T23:59:00');
+    await expect(page.locator('#table-title')).toHaveText('Ramazan 2027 imsakiyesi');
+    await expect(page.locator('#open-calendar')).toBeVisible();
+    await page.clock.runFor(90_000);
+    await expect(page.locator('#table-title')).toHaveText('Mart 2027 vakitleri');
+    await expect(page.locator('#open-calendar')).toBeHidden();
+    await page.clock.setSystemTime(new Date('2027-04-01T09:00:00+03:00'));
+    await page.clock.runFor(2000);
+    await expect(page.locator('#table-title')).toHaveText('Nisan 2027 vakitleri');
+    await expect(page.locator('tr.today')).toHaveAttribute('data-date', '2027-04-01');
+  });
+
   test('a moon jumps to its day, also from the monthly view', async ({ page }) => {
     await openAt(page, '/istanbul', '2026-12-27T14:00:00');
     await page.getByRole('button', { name: 'Aylık' }).click();
@@ -183,6 +223,7 @@ test('table mode follows the countdown and rings at iftar', async ({ page }) => 
   const dialog = page.locator('#table-mode');
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('.label').first()).toHaveText('İftara kalan süre');
+  await expect(dialog.getByRole('timer', { name: 'İftara kalan süre: 1 dakika' })).toBeVisible();
   await dialog.getByRole('button', { name: 'Vakit girince ses çal' }).click();
   const preview = await strikes();
   expect(preview).toBeGreaterThan(0);
@@ -203,18 +244,30 @@ test('the theme choice survives a reload', async ({ page }) => {
   await expect(root).toHaveAttribute('data-theme', 'dark');
 });
 
+test('the theme button works when the browser blocks storage', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get: () => { throw new DOMException('blocked', 'SecurityError'); } });
+  });
+  await openAt(page, '/istanbul', NOW);
+  for (const theme of ['light', 'dark']) {
+    await page.locator('#theme-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+  }
+});
+
 test.describe('offline', () => {
   test.use({ serviceWorkers: 'allow' });
 
   test('an opened city works without a connection, and others explain why not', async ({ page, context }) => {
-    await page.goto('/ankara');
+    // As it arrives from a shared link, with a tracking parameter.
+    await page.goto('/ankara?utm_source=whatsapp');
     await expect(page.locator('.wave-list a')).toHaveCount(81);
     await page.waitForFunction(async () => {
       const urls = (await (await caches.open('iftar-saati-1')).keys()).map((request) => request.url);
-      return ['/ankara', '/cevrimdisi', '.json', '.js', '.css', '.woff2'].every((end) => urls.some((url) => url.endsWith(end)));
+      return ['/ankara?utm_source=whatsapp', '/cevrimdisi', '.json', '.js', '.css', '.woff2'].every((end) => urls.some((url) => url.endsWith(end)));
     });
     await context.setOffline(true);
-    await page.reload();
+    await page.goto('/ankara');
     await expect(page.locator('h1')).toContainText('Ankara iftar saati');
     await expect(page.locator('#count-label')).not.toHaveText('Geri sayım hazırlanıyor');
     await expect(page.locator('.wave-list a')).toHaveCount(81);

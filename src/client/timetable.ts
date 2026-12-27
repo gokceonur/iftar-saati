@@ -27,10 +27,15 @@ export class Timetable {
 
   /** Runs once a day. */
   update(today: string): void {
-    const isFirstRun = this.today === '';
+    const previous = this.today;
     this.today = today;
-    // After Ramadan the current month is more useful than a finished timetable.
-    if (isFirstRun && today > this.lastRamadanDate) this.show(this.nearestMonth());
+    const isOver = today > this.lastRamadanDate;
+    byId('open-calendar').hidden = isOver;
+    // After Ramadan the current month is more useful than a finished timetable. This also covers
+    // a page that stays open for days, like an app on the home screen.
+    const hasJustEnded = isOver && previous <= this.lastRamadanDate;
+    const showedCurrentMonth = this.month !== undefined && this.month === previous.slice(0, 7);
+    if (hasJustEnded || showedCurrentMonth) this.show(this.nearestMonth());
     else this.markToday();
   }
 

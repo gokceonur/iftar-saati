@@ -38,7 +38,10 @@ export class TableMode {
     this.chime.addEventListener('click', () => this.toggleChime());
     // The browser drops the lock when the tab goes to the background.
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && this.dialog.open) void this.keepScreenOn();
+      if (document.hidden || !this.dialog.open) return;
+      void this.keepScreenOn();
+      // A phone call or a locked screen pauses the sound, and it does not continue by itself.
+      void this.audio?.resume();
     });
   }
 
@@ -58,6 +61,7 @@ export class TableMode {
       element.hidden = source.hidden;
       if (element.dataset.mirror === 'count') {
         if (element.innerHTML !== source.innerHTML) element.innerHTML = source.innerHTML;
+        element.setAttribute('aria-label', source.getAttribute('aria-label') ?? '');
       } else setText(element, source.textContent!);
     }
   }

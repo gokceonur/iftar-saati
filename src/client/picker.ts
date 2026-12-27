@@ -1,20 +1,15 @@
 import { cities } from '../data/cities.ts';
-import { nearestCity, toMapPoint } from '../lib/geo.ts';
+import { provinceAt, type ProvinceBorder } from '../lib/geo.ts';
 import { searchCities } from '../lib/search.ts';
 import type { City } from '../lib/types.ts';
 import { byId, setupDialog, toast } from './dom.ts';
 import { saveCity, savedCity } from './store.ts';
 
-/** Someone this close to a provincial centre is in Türkiye, even if the simplified border says otherwise. */
-const NEAR_CITY_KM = 40;
-
-function cityAt(lat: number, lng: number): City | undefined {
-  const { x, y } = toMapPoint(lat, lng);
-  const point = new DOMPoint(x, y);
-  const province = [...document.querySelectorAll<SVGPathElement>('.province')].find((path) => path.isPointInFill(point));
-  if (province) return cities[Number(province.dataset.plate) - 1];
-  const { city, km } = nearestCity(cities, lat, lng);
-  return km <= NEAR_CITY_KM ? city : undefined;
+async function cityAt(lat: number, lng: number): Promise<City | undefined> {
+  const response = await fetch('/data/il-sinirlari.json');
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const plate = provinceAt((await response.json()) as ProvinceBorder[], lat, lng);
+  return cities.find((city) => city.plate === plate);
 }
 
 const LOCATION_ERRORS: Record<number, string> = {
@@ -70,6 +65,8 @@ export function setupPicker(current: City, isHome: boolean): void {
   };
 
   setupDialog(dialog);
+  // Without this, the back button can return to a page with the dialog still open.
+  addEventListener('pagehide', () => dialog.close());
   byId('open-picker').addEventListener('click', () => {
     search.value = '';
     say('');
@@ -91,10 +88,13 @@ export function setupPicker(current: City, isHome: boolean): void {
     locate.disabled = true;
     say('Konumun aranıyor…');
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
+      async ({ coords }) => {
+        const answer = await cityAt(coords.latitude, coords.longitude).catch(() => 'offline' as const);
         locate.disabled = false;
-        const city = cityAt(coords.latitude, coords.longitude);
-        if (city) go(city);
+        // The answer can take seconds. By then the visitor may have closed the dialog and moved on.
+        if (!dialog.open) return;
+        if (answer === 'offline') say('İl sınırları yüklenemedi. İnternet bağlantını kontrol et.', true);
+        else if (answer) go(answer);
         else say('Türkiye dışında görünüyorsun. Burada yalnız Türkiye\'deki iller var.', true);
       },
       (error) => {
@@ -105,11 +105,12 @@ export function setupPicker(current: City, isHome: boolean): void {
     );
   });
 
-  // The first city page someone opens becomes their city. After that only an explicit choice changes it.
-  const saved = savedCity();
-  if (!saved && !isHome) saveCity(current);
+  // Someone who arrives from a search or a shared link gets that city as their own. Someone who
+  // is only looking around on this site does not: they need to say so with the button.
+  const cameFromThisSite = document.referrer.startsWith(location.origin);
+  if (!savedCity() && !isHome && !cameFromThisSite) saveCity(current);
   const makeDefault = byId('make-default');
-  makeDefault.hidden = !saved || saved === current;
+  makeDefault.hidden = isHome || savedCity() === current;
   makeDefault.addEventListener('click', () => {
     saveCity(current);
     makeDefault.hidden = true;

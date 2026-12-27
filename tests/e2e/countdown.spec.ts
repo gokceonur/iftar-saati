@@ -20,7 +20,7 @@ test('in Ramadan it reaches iftar, celebrates, then counts down to imsak', async
   await expect(page.locator(label)).toHaveText("İstanbul'da iftar vakti girdi");
   await expect(page.locator('#greeting')).toHaveText('Hayırlı iftarlar');
   await page.clock.runFor(10 * 60_000);
-  await expect(page.locator(label)).toHaveText('İmsaka kalan süre');
+  await expect(page.locator(label)).toHaveText('İmsak vaktine kalan süre');
   await expect(page.locator('#count-target')).toHaveText('Sahur bitişi 06:34');
   await expect(page.locator('#greeting')).toBeHidden();
 });

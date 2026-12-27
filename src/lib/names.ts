@@ -11,7 +11,7 @@ export const VAKIT_NAMES: Record<Vakit, string> = {
 
 /** The countdown label for each vakit outside Ramadan. */
 export const TIME_LEFT_UNTIL: Record<Vakit, string> = {
-  imsak: 'İmsaka kalan süre',
+  imsak: 'İmsak vaktine kalan süre',
   gunes: 'Güneşin doğmasına kalan süre',
   ogle: 'Öğle ezanına kalan süre',
   ikindi: 'İkindi ezanına kalan süre',

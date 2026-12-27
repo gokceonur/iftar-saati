@@ -38,7 +38,7 @@ const { city } = Astro.props;
     <fieldset class="choice">
       <legend class="sr-only">Hangi vakitler</legend>
       <label><input type="radio" name="feed" value={`/takvim/${city.slug}-iftar.ics`} checked /><span>Yalnız iftar</span><small>15 dakika önce hatırlatır.</small></label>
-      <label><input type="radio" name="feed" value={`/takvim/${city.slug}.ics`} /><span>İftar ve imsak</span><small>İftardan 15, imsaktan 45 dakika önce hatırlatır.</small></label>
+      <label><input type="radio" name="feed" value={`/takvim/${city.slug}.ics`} /><span>İftar ve imsak</span><small>İftardan 15, imsak vaktinden 45 dakika önce hatırlatır.</small></label>
     </fieldset>
     <div class="sheet-actions">
       <a class="button primary" id="calendar-file" href={`/takvim/${city.slug}-iftar.ics`}>Takvim dosyasını aç</a>
@@ -54,8 +54,8 @@ const { city } = Astro.props;
     <button class="button glass" type="button" data-close><Icon name="close" /> Kapat</button>
   </header>
   <div class="center">
-    <p class="label" data-mirror="count-label"></p>
-    <p class="count" data-mirror="count" aria-hidden="true"></p>
+    <p class="label" data-mirror="count-label" aria-live="polite"></p>
+    <p class="count" data-mirror="count" role="timer"></p>
     <p class="greeting" data-mirror="greeting"></p>
     <p class="label" data-mirror="count-target"></p>
   </div>

@@ -36,6 +36,11 @@ function withoutHash(url) {
   return url.split('#')[0];
 }
 
+/** Shared links carry tracking parameters, and the page is the same without them. */
+function findCached(request) {
+  return caches.match(withoutHash(request.url), { ignoreSearch: true });
+}
+
 /** Saves the answer in the background. A full disk must not break the page. */
 async function fetchAndStore(event) {
   const response = await fetch(event.request);
@@ -56,9 +61,12 @@ async function networkFirst(event) {
   network.catch(() => {});
   const timeout = new Promise((_, reject) => setTimeout(reject, NETWORK_TIMEOUT_MS, new Error('timeout')));
   try {
-    return await Promise.race([network, timeout]);
+    const response = await Promise.race([network, timeout]);
+    // A server error must not replace a page that the visitor already has.
+    if (response.status < 500) return response;
+    return (await findCached(event.request)) ?? response;
   } catch {
-    const cached = await caches.match(withoutHash(event.request.url));
+    const cached = await findCached(event.request);
     if (cached) return cached;
     // The connection may be slow and not gone. Only a real failure shows the offline page.
     if (event.request.mode !== 'navigate') return network;

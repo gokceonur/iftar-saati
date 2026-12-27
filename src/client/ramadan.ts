@@ -27,7 +27,7 @@ export function updateRamadanMonth(today: string): void {
     };
     cell('name', name);
     cell('left num', days === 0 ? 'bugün' : days === 1 ? 'yarın' : `${days} gün`);
-    cell('when', `${formatDate(date, 'day')}${night ? ' gecesi' : ''}`);
+    cell('when', `${formatDate(date, 'day')}${night ? ' akşamı' : ''}`);
     return item;
   });
   byId('holy-days').replaceChildren(...rows);
