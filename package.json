@@ -27,7 +27,6 @@
   },
   "private": true,
   "overrides": {
-    "@astrojs/language-server": "2.16.7",
     "playwright-core": "1.66.0"
   }
 }

@@ -73,35 +73,35 @@ Ramazan 2027, 8 Şubat'ta başlıyor. Yani 43 gün var ve eldeki data geçmiş y
 ## Yapılacaklar
 
 ### Aşama 1: Data ve logic
-- [ ] 1.1 Diyanet'in yıllık resmi tablosunu indiren yeni script. 81 il, 27 Aralık 2026 - 31 Aralık 2027. Yazmadan önce doğrulama.
-- [ ] 1.2 Tek kaynak: `src/data/`. `public/data` kopyası ve eski dosyalar siliniyor.
-- [ ] 1.3 Saf (pure) logic modülleri: Türkiye saati, vakit bulma, hicri takvim, geri sayım state'i.
-- [ ] 1.4 Bu modüllere unit test.
+- [x] 1.1 Diyanet'in yıllık resmi tablosunu indiren yeni script. 81 il, 27 Aralık 2026 - 31 Aralık 2027. Yazmadan önce doğrulama.
+- [x] 1.2 Tek kaynak: `src/data/`. `public/data` kopyası ve eski dosyalar silindi.
+- [x] 1.3 Saf (pure) logic modülleri: Türkiye saati, vakit bulma, hicri takvim, geri sayım state'i.
+- [x] 1.4 Bu modüllere unit test.
 
 ### Aşama 2: Design system ve sayfa
-- [ ] 2.1 Token'lar: typography, color, spacing, radius, motion. Light ve dark theme, otomatik ve elle seçim.
-- [ ] 2.2 Hero: o ilin gerçek vakitlerine göre renk değiştiren gökyüzü, ufuk çizgisi, güneş ya da ay.
-- [ ] 2.3 Geri sayım state'leri: iftar, iftar anı, imsak, bayram, sıradaki vakit, data yok.
-- [ ] 2.4 Günün 6 vakti ve oruç süresi.
-- [ ] 2.5 Mobile, tablet, desktop layout.
+- [x] 2.1 Token'lar: typography, color, spacing, radius, motion. Light ve dark theme, otomatik ve elle seçim.
+- [x] 2.2 Hero: o ilin gerçek vakitlerine göre renk değiştiren gökyüzü, ufuk çizgisi, güneş ya da ay.
+- [x] 2.3 Geri sayım state'leri: iftar, iftar anı, imsak, bayram, sıradaki vakit, data yok.
+- [x] 2.4 Günün 6 vakti ve oruç süresi.
+- [x] 2.5 Mobile, tablet, desktop layout.
 
 ### Aşama 3: Feature'lar
-- [ ] 3.1 81 il için ayrı static sayfa. Her sayfada o ilin imsakiyesi HTML içinde.
-- [ ] 3.2 İl seçici: arama, plaka kodu, isteğe bağlı konum, konum hataları için mesaj.
-- [ ] 3.3 Türkiye haritası: iftarın doğudan batıya ilerlemesi, saat kaydırıcısı, sıralı il listesi. Loading ve error state.
-- [ ] 3.4 Ramazan bölümü: ay evreleriyle 29 gün, yaklaşan mübarek günler.
-- [ ] 3.5 İmsakiye ve aylık vakit tablosu.
-- [ ] 3.6 Takvime ekleme (`.ics`, hatırlatmalı), yazdırma, paylaşma.
-- [ ] 3.7 Sofra modu: tam ekran sayaç, ekran açık kalır, vakit girince isteğe bağlı ses.
-- [ ] 3.8 PWA: manifest, icon'lar, offline çalışma.
+- [x] 3.1 81 il için ayrı static sayfa. Her sayfada o ilin imsakiyesi HTML içinde.
+- [x] 3.2 İl seçici: arama, plaka kodu, isteğe bağlı konum, konum hataları için mesaj.
+- [x] 3.3 Türkiye haritası: iftarın doğudan batıya ilerlemesi, saat kaydırıcısı, sıralı il listesi. Loading ve error state.
+- [x] 3.4 Ramazan bölümü: ay evreleriyle 29 gün, yaklaşan mübarek günler.
+- [x] 3.5 İmsakiye ve aylık vakit tablosu.
+- [x] 3.6 Takvime ekleme (`.ics`, hatırlatmalı), yazdırma, paylaşma.
+- [x] 3.7 Sofra modu: tam ekran sayaç, ekran açık kalır, vakit girince isteğe bağlı ses.
+- [x] 3.8 PWA: manifest, icon'lar, offline çalışma.
 
 ### Aşama 4: Kalite
-- [ ] 4.1 SEO: canonical, sitemap, robots, Open Graph görseli, structured data, 404 sayfası.
-- [ ] 4.2 Accessibility: axe taraması, klavye, contrast, reduced motion.
-- [ ] 4.3 End-to-end test'ler: gerçek browser, farklı tarihler ve time zone'lar.
-- [ ] 4.4 CI: deploy'dan önce type check, test ve build.
-- [ ] 4.5 README, dead code temizliği.
-- [ ] 4.6 After screenshot'ları, son tur, `REPORT.md`.
+- [x] 4.1 SEO: canonical, sitemap, robots, Open Graph görseli, structured data, 404 sayfası.
+- [x] 4.2 Accessibility: axe taraması, klavye, contrast, reduced motion.
+- [x] 4.3 End-to-end test'ler: gerçek browser, farklı tarihler ve time zone'lar.
+- [x] 4.4 CI: deploy'dan önce type check, test ve build.
+- [x] 4.5 README, dead code temizliği.
+- [x] 4.6 After screenshot'ları, son tur, `REPORT.md`.
 
 ## Design yönü
 
@@ -118,8 +118,14 @@ Referanslar: Lumy (güneş yörüngesi ve geri sayım), Apple Weather (ufuk çiz
 
 ## Kararlar ve notlar
 
-Emin olmadığım noktalarda verdiğim kararlar iş ilerledikçe buraya ekleniyor.
-
-1. **Data kaynağı.** Eski script `ezanvakti.emushaf.net` kullanıyordu, bu API sadece 30 gün veriyor. Yeni kaynak Diyanet'in kendi sayfası. Bütün 2027 yılı orada. İstanbul için 23 gün iki kaynakta karşılaştırıldı, fark yok.
-2. **Ramazan dışı.** Ürün yıl boyu çalışacak. Ramazan dışında sayaç sıradaki vakti gösterir, Ramazan'a kalan gün de görünür.
+1. **Data kaynağı.** Eski script `ezanvakti.emushaf.net` kullanıyordu, bu API sadece 30 gün veriyor. Yeni kaynak Diyanet'in kendi sayfası. Bütün 2027 yılı orada. İki kaynak 7 ilde karşılaştırıldı, fark yok.
+2. **Ramazan dışı.** Ürün yıl boyu çalışıyor. Ramazan dışında sayaç sıradaki vakti gösterir, Ramazan'a kalan gün de görünür.
 3. **Kıble, Kur'an, zikirmatik yok.** Ürün iftar saati ürünü. Bunlar onu başka bir ürün yapar.
+4. **Vakit hesaplanmıyor.** Data bitince site tahmini saat göstermez, "yayımlanmış vakit yok" der ve Diyanet'e link verir. Yanlış iftar saati, saat göstermemekten daha kötü.
+5. **Her il ayrı sayfa.** Eskiden il değişince üç ayrı `fetch` yapılıyordu. Şimdi il değiştirmek normal bir link. Loading state'i, race condition'ı ve kodu azalttı.
+6. **Konum sadece istenince.** Açılışta izin istemek kullanıcıyı korkutuyor ve elle seçilen ili eziyordu.
+7. **Hatırlatma takvimle.** Web push için server gerekir, site static. Telefonun takvimi kapalı ekranda da çalışır.
+8. **Türkiye saati sabit UTC+3.** `Intl` ile string parse etmek yerine sade aritmetik. Time zone bug'ının kaynağı buydu.
+9. **Page transition denendi, çıkarıldı.** Ana sayfadaki yönlendirme ile çakışıp console'a hata yazıyordu.
+10. **Astro 7'ye geçildi.** Güvenlik uyarılarının çoğu Astro 5 ve Vite 6'dan geliyordu. Geçiş, type checker'ın bozuk bir dependency'sini de düzeltti.
+11. **Ayrı bir linter eklenmedi.** `astro check` strict TypeScript ile çalışıyor. Bu boyutta ikinci bir araç bakım yükü getirir.
