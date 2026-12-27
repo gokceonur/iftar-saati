@@ -131,3 +131,6 @@ Referanslar: Lumy (güneş yörüngesi ve geri sayım), Apple Weather (ufuk çiz
 11. **Ayrı bir linter eklenmedi.** `astro check` strict TypeScript ile çalışıyor. Bu boyutta ikinci bir araç bakım yükü getirir.
 12. **Konum için ayrı sınır dosyası.** Haritadaki sade sınırlar kıyı ilçelerini dışarıda bırakıyordu. Detaylı sınırlar (68 KB) sadece "Konumumu kullan" denince yükleniyor.
 13. **"İmsaka" yerine "imsak vaktine".** "İmsaka" mı "imsake" mi olduğunu kesin bir kaynakla doğrulayamadım. Bu yazım tartışmasız.
+14. **Sınır ilçeleri için düzeltme listesi.** Natural Earth sınırları 16 ilçeyi yanlış ile koyuyor. Bu ilçelerin 4 km çevresinde ilçenin gerçek ili geçerli. Yarıçap, OpenStreetMap ile karşılaştırılarak seçildi: bu çevredeki hata %81'den %9'a indi.
+15. **OpenStreetMap sınırları repo'ya alınmadı.** Daha doğrular, ama lisansları share-alike. Bu yükümlülüğü senin adına kabul etmedim.
+16. **`css-what` ve `domutils` `overrides` ile yeni sürüme alındı.** Astro'nun kullandığı `svgo` eski sürümleri istiyor. Site SVG optimizasyonu kullanmıyor, `svgo` yeni sürümlerle ayrıca denendi ve çalıştı.

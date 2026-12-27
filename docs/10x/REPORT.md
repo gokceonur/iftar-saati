@@ -70,7 +70,7 @@ Lighthouse (mobile profil, local server) aynı makinede şu sonucu verdi:
 - Logic `src/lib/` altında DOM'suz modüllerde. Sayfada tek bir saat kaynağı var.
 - Data script'i artık kendi source code'unu değiştirmiyor. Bir ilde hata görürse hiçbir şey yazmıyor.
 - CI, deploy'dan önce type check, unit test, build ve browser test'lerini çalıştırıyor.
-- Astro 5'ten 7'ye geçildi. Kritik audit uyarısı kalmadı.
+- Astro 5'ten 7'ye geçildi. `npm audit` 0 uyarı veriyor.
 
 Son çalıştırmanın çıktısı:
 
@@ -80,15 +80,15 @@ Result (63 files): 0 errors, 0 warnings, 0 hints
 
 $ npm test
 Test Files  6 passed (6)
-     Tests  158 passed (158)
+     Tests  164 passed (164)
 
 $ npm run build
-84 page(s) built in 1.86s
+84 page(s) built
 Complete!
 
 $ npm run test:e2e
 1 skipped   (klavye test'i mobile profilde atlanıyor)
-52 passed
+54 passed
 ```
 
 Bunların dışında elle yapılan kontroller:
@@ -111,6 +111,8 @@ Bunlar yeni kodun hatalarıydı, eski sitede yoktu:
 - Sofra modu ekran okuyucuya kalan süreyi söylemiyordu.
 - Günlerce açık kalan sayfa ay sonunda eski tabloda kalıyordu.
 - Bayram gününde "Oruç süresi" yazıyordu.
+- Sınıra yakın 16 ilçede konum komşu ili açıyordu, örneğin Tuzla'da Kocaeli.
+- Yayımlanmış son akşam, o günün vakitleri de ekrandan kalkıyordu ([görüntü](after/new-last-evening-mobile.png)).
 
 ## Kararlar
 
@@ -122,14 +124,13 @@ Gerekçeleriyle birlikte [PLAN.md](PLAN.md) içinde. En önemlileri:
 
 ## Bilinen eksikler
 
-- **Tuzla'da konum Kocaeli'yi açıyor.** Kullandığımız haritada bu sınır 1-2 km kayık. Kullanıcı ili elle seçebilir.
-- **İlçe yok.** Saatler il merkezi için. Uzak ilçelerde birkaç dakika fark olabilir, site bunu söylüyor.
-- **Eski iPhone gerçek cihazda denenmedi.** iOS 16 için üretilen CSS kontrol edildi, ama o sürümde açılmadı.
-- **Data 31 Aralık 2027'de bitiyor.** Son akşam yatsıdan sonra site "vakit yok" der. Yeni yıl için `npm run fetch-data` çalıştırman gerekir. Adımlar README'de.
+- **Konum, kırsal sınır bölgelerinde şaşabilir.** İl sınırları sadeleştirilmiş. OpenStreetMap ile karşılaştırınca yüzölçümünün yaklaşık %7'si komşu ile düşüyor. İlçe merkezleri doğru: kontrol edilen 1509 noktanın hepsi kendi ilinde. Kullanıcı ili elle de seçebilir.
+- **İlçe yok.** Saatler il merkezi için. Uzak ilçelerde birkaç dakika fark olabilir, site bunu söylüyor. İlçeler için Diyanet'ten yaklaşık 900 sayfa daha indirmek gerekir. Bu, kullanım koşulları hakkındaki kararına bağlı.
+- **Eski iPhone'da denenmedi.** iOS 16 için üretilen CSS kontrol edildi. Bu Mac'te iOS 16 simulator'ı yok, gerçek cihaz gerekir.
+- **Data 31 Aralık 2027'de bitiyor.** Yeni yıl için `npm run fetch-data` çalıştırman gerekir. Adımlar README'de.
 - **Diyanet sayfası değişirse** script durur ve hata verir, parser'ı güncellemek gerekir.
 - **`robots.txt` okunamadı.** Diyanet'in güvenlik duvarı bu dosyayı vermedi, il sayfalarını normal verdi. 81 sayfa bir kez, 2 saniye arayla indirildi. Kullanım koşulları sende netleşmeli.
 - **Google Takvim** abonelikte dosyadaki hatırlatmaları almaz. Dialog bunu yazıyor.
-- **5 audit uyarısı kaldı.** Hepsi Astro'nun build sırasında kullandığı `svgo` paketinden geliyor. Siteye giden kodda değil.
 
 ## Elle test etmen gerekenler
 
