@@ -62,8 +62,8 @@ export function sunHeight(times: DayTimes, minutes: number): number {
 
 /** Illuminated part of the moon as an SVG path in a circle of radius `r` around 0,0. */
 export function moonPath(hijriDay: number, r: number): string {
-  // Day 1 is a thin crescent, not an invisible new moon.
-  const phase = Math.min(hijriDay + 0.5, 29.5) / 29.53;
+  // The first and the last crescents are drawn a little wider than they are, or they would be invisible at this size.
+  const phase = Math.min(Math.max(hijriDay, 2.4), 27.4) / 29.53;
   const bulge = Math.cos(phase * 2 * Math.PI) * r;
   // Seen from the northern hemisphere, the waxing moon is lit on the right.
   const lit = phase < 0.5 ? 1 : 0;

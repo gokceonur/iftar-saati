@@ -1,5 +1,6 @@
 /** Iftar crosses Türkiye from east to west in a little over an hour. This module tracks it. */
 import { addDays, daysBetween } from './clock.ts';
+import { formatTime } from './format.ts';
 import { readMinutes } from './times.ts';
 
 /** How long after the last iftar the country view switches to the next imsak. */
@@ -71,4 +72,14 @@ export function waveStatus(times: number[], minutes: number): WaveStatus {
     nextTime,
     next: times.flatMap((time, i) => (time === nextTime ? [i] : [])),
   };
+}
+
+/** One sentence about the state of the country, for example "34 ilde iftar açıldı. Sırada 18:12 ile Ankara." */
+export function waveSentence(status: WaveStatus, vakit: Wave['vakit'], isIftar: boolean, nextNames: string[]): string {
+  const past = isIftar ? 'iftar açıldı' : vakit === 'aksam' ? 'akşam oldu' : 'imsak girdi';
+  if (status.nextTime === undefined) return `81 ilin tamamında ${past}.`;
+  const [name, ...others] = nextNames;
+  const next = `${formatTime(status.nextTime)} ile ${name}${others.length ? ` ve ${others.length} il daha` : ''}`;
+  if (status.done === 0) return `İlk sırada ${next}. Vakit doğudan batıya ilerliyor.`;
+  return `${status.done} ilde ${past}. Sırada ${next}.`;
 }
