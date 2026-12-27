@@ -3,12 +3,13 @@ import { parseCityPage, toCityTimes, toHijriMonths } from '../../scripts/parse-d
 import { buildCalendar, fold } from '../../src/lib/ics.ts';
 
 describe('calendar file', () => {
-  const file = buildCalendar('İstanbul iftar', [
+  const file = buildCalendar('İstanbul iftar', Date.UTC(2026, 11, 27), [
     { uid: 'a@x', title: 'İftar, İstanbul', description: 'Oruç 12 sa; hayırlı iftarlar', date: '2027-02-08', minutes: 1116, alarmMinutesBefore: 15 },
   ]);
 
   it('writes the event in UTC with a reminder and escaped text', () => {
     expect(file).toContain('DTSTART:20270208T153600Z\r\n');
+    expect(file).toContain('DTSTAMP:20261227T000000Z\r\n');
     expect(file).toContain('DTEND:20270208T155100Z\r\n');
     expect(file).toContain('SUMMARY:İftar\\, İstanbul 18:36\r\n');
     expect(file).toContain('DESCRIPTION:Oruç 12 sa\\; hayırlı iftarlar\r\n');

@@ -33,7 +33,8 @@ export function fold(line: string): string {
   return result;
 }
 
-export function buildCalendar(name: string, events: CalendarEvent[]): string {
+/** `createdMs` is written into every event. It must not be "now", or every build would change every file. */
+export function buildCalendar(name: string, createdMs: number, events: CalendarEvent[]): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -48,8 +49,7 @@ export function buildCalendar(name: string, events: CalendarEvent[]): string {
       return [
         'BEGIN:VEVENT',
         `UID:${event.uid}`,
-        // The build must be reproducible, so the stamp is the start of the event and not "now".
-        `DTSTAMP:${stamp(start)}`,
+        `DTSTAMP:${stamp(createdMs)}`,
         `DTSTART:${stamp(start)}`,
         `DTEND:${stamp(start + EVENT_MINUTES * 60_000)}`,
         `SUMMARY:${escape(title)}`,
