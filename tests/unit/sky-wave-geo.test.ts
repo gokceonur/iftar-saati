@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cities } from '../../src/data/cities.ts';
+import borderTowns from '../../src/data/border-towns.json';
 import borders from '../../src/data/province-borders.json';
 import { MAP_HEIGHT, MAP_WIDTH, provinceAt, toMapPoint } from '../../src/lib/geo.ts';
 import { mix, moonPath, skyColors, sunHeight } from '../../src/lib/sky.ts';
@@ -106,6 +107,8 @@ describe('city search', () => {
   });
 });
 
+const map = { borders, borderTowns };
+
 describe('geo', () => {
   // Mostly coast, islands and border towns, where a simplified map is weakest.
   it.each([
@@ -114,15 +117,23 @@ describe('geo', () => {
     ['Bozcaada', 39.8344, 26.0689, 17], ['Gökçeada', 40.1983, 25.9061, 17], ['Avşa', 40.5122, 27.5, 10], ['Marmara Adası', 40.5869, 27.5561, 10],
     ['Darıca', 40.7739, 29.4003, 41], ['Gebze', 40.8028, 29.4307, 41], ['Büyükada', 40.8744, 29.1281, 34], ['Kadıköy', 40.9903, 29.029, 34],
     ['Kaş', 36.2018, 29.6377, 7], ['Bodrum', 37.0344, 27.4305, 48], ['Samandağ', 36.085, 35.9803, 31], ['Hopa', 41.3903, 41.4197, 8],
-  ])('knows the province of %s', (_, lat, lng, plate) => expect(provinceAt(borders, lat, lng)).toBe(plate));
+    ['Tuzla', 40.8161, 29.3006, 34], ['Sabiha Gökçen', 40.8986, 29.3092, 34], ['Çayırova', 40.8265, 29.3728, 41], ['Gemerek', 39.1853, 36.0719, 58],
+  ])('knows the province of %s', (_, lat, lng, plate) => expect(provinceAt(map, lat, lng)).toBe(plate));
 
   it('finds every provincial centre in its own province', () => {
-    expect(cities.filter((city) => provinceAt(borders, city.lat, city.lng) !== city.plate).map((city) => city.name)).toEqual([]);
+    expect(cities.filter((city) => provinceAt(map, city.lat, city.lng) !== city.plate).map((city) => city.name)).toEqual([]);
+  });
+
+  it('needs every border town: the borders alone give the wrong province', () => {
+    for (const { name, plate, lat, lng } of borderTowns) {
+      expect(provinceAt(map, lat, lng), name).toBe(plate);
+      expect(provinceAt({ borders, borderTowns: [] }, lat, lng), name).not.toBe(plate);
+    }
   });
 
   it('knows when a place is abroad', () => {
     for (const [lat, lng] of [[52.52, 13.4], [36.2, 37.16], [41.7151, 44.8271], [37.9838, 23.7275]]) {
-      expect(provinceAt(borders, lat, lng)).toBeUndefined();
+      expect(provinceAt(map, lat, lng)).toBeUndefined();
     }
   });
 

@@ -39,15 +39,17 @@ test.describe('city picker', () => {
     expect(await page.evaluate(() => localStorage.getItem('iftar-saati-city'))).toBe('izmir');
   });
 
-  test('uses the location only after a tap', async ({ page, context }) => {
-    await context.grantPermissions(['geolocation']);
-    // Gebze: inside Kocaeli, although other provincial centres are close.
-    await context.setGeolocation({ latitude: 40.8, longitude: 29.43 });
-    await openAt(page, '/', NOW);
-    await page.getByRole('button', { name: 'İl seç' }).click();
-    await page.getByRole('button', { name: 'Konumumu kullan' }).click();
-    await expect(page).toHaveURL(/\/kocaeli$/);
-  });
+  // Both towns are close to the border between İstanbul and Kocaeli.
+  for (const [town, latitude, longitude, slug] of [['Gebze', 40.8, 29.43, 'kocaeli'], ['Tuzla', 40.8161, 29.3006, 'istanbul']] as const) {
+    test(`uses the location only after a tap: ${town}`, async ({ page, context }) => {
+      await context.grantPermissions(['geolocation']);
+      await context.setGeolocation({ latitude, longitude });
+      await openAt(page, '/ankara', NOW);
+      await page.getByRole('button', { name: 'İl seç' }).click();
+      await page.getByRole('button', { name: 'Konumumu kullan' }).click();
+      await expect(page).toHaveURL(new RegExp(`/${slug}$`));
+    });
+  }
 
   test('looking at another city from the start page does not make it the saved one', async ({ page }) => {
     await openAt(page, '/', NOW);

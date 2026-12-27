@@ -1,5 +1,5 @@
 import { cities } from '../data/cities.ts';
-import { provinceAt, type ProvinceBorder } from '../lib/geo.ts';
+import { provinceAt, type ProvinceMap } from '../lib/geo.ts';
 import { searchCities } from '../lib/search.ts';
 import type { City } from '../lib/types.ts';
 import { byId, setupDialog, toast } from './dom.ts';
@@ -8,7 +8,7 @@ import { saveCity, savedCity } from './store.ts';
 async function cityAt(lat: number, lng: number): Promise<City | undefined> {
   const response = await fetch('/data/il-sinirlari.json');
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const plate = provinceAt((await response.json()) as ProvinceBorder[], lat, lng);
+  const plate = provinceAt((await response.json()) as ProvinceMap, lat, lng);
   return cities.find((city) => city.plate === plate);
 }
 

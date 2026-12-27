@@ -10,7 +10,22 @@ export interface ProvinceBorder {
   rings: number[][];
 }
 
+/** A town that the simplified borders put into a neighbouring province. */
+export interface BorderTown {
+  name: string;
+  plate: number;
+  lat: number;
+  lng: number;
+}
+
+export interface ProvinceMap {
+  borders: ProvinceBorder[];
+  borderTowns: BorderTown[];
+}
+
 const KM_PER_DEGREE = 111;
+/** Measured against OpenStreetMap: at 4 km the towns are right, and few places around them turn wrong. */
+const BORDER_TOWN_KM = 4;
 /** Harbours, small islands and beaches can lie just outside the simplified coast line. */
 const MAX_KM_FROM_BORDER = 15;
 
@@ -35,7 +50,11 @@ function locate(rings: number[][], lat: number, lng: number): { inside: boolean;
 }
 
 /** The plate code of the province at a point, or undefined outside Türkiye. */
-export function provinceAt(borders: ProvinceBorder[], lat: number, lng: number): number | undefined {
+export function provinceAt({ borders, borderTowns }: ProvinceMap, lat: number, lng: number): number | undefined {
+  const kmTo = (town: BorderTown) => KM_PER_DEGREE * Math.hypot((town.lng - lng) * SQUEEZE, town.lat - lat);
+  const town = [...borderTowns].sort((a, b) => kmTo(a) - kmTo(b))[0];
+  if (town && kmTo(town) <= BORDER_TOWN_KM) return town.plate;
+
   const places = borders.map(({ plate, rings }) => ({ plate, ...locate(rings, lat, lng) }));
   const containing = places.find((place) => place.inside);
   if (containing) return containing.plate;
