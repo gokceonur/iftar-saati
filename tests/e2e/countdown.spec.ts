@@ -50,6 +50,15 @@ test('after the published range it says so and links to the official site', asyn
   await expect(page.locator('#turkiye')).toBeHidden();
 });
 
+test('the last published evening still shows the times of the day', async ({ page }) => {
+  await openAt(page, '/istanbul', '2027-12-31T21:00:00');
+  await expect(page.locator(label)).toHaveText('Yayımlanmış son günün vakitleri doldu');
+  await expect(page.locator('.vakit[data-vakit="aksam"] .time')).toHaveText('17:52');
+  await expect(page.locator(count)).toBeHidden();
+  await expect(page.locator('#open-table-mode')).toBeHidden();
+  await expect(page.locator('#official-link')).toBeVisible();
+});
+
 test.describe('visitors abroad', () => {
   test.use({ timezoneId: 'America/Los_Angeles' });
 

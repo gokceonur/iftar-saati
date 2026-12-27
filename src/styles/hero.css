@@ -75,7 +75,7 @@
 
 /* The minutes after iftar */
 .greeting { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 640; line-height: 0.96; letter-spacing: -0.03em; }
-[data-mode='iftar-now'] .count, [data-mode='no-data'] .count { display: none; }
+:is([data-mode='iftar-now'], [data-mode='ended'], [data-mode='no-data']) .count { display: none; }
 .hero[data-mode='no-data'] { min-height: 0; }
 [data-mode='no-data'] .sky { padding-bottom: var(--s8); }
 

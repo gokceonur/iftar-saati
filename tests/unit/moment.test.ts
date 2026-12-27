@@ -101,8 +101,14 @@ describe('countdown', () => {
   it('reports missing data instead of a wrong countdown', () => {
     expect(at('2026-03-01T12:00:00').mode).toBe('no-data');
     expect(at('2028-01-01T12:00:00').mode).toBe('no-data');
-    // The last published evening has no next imsak to count down to.
-    expect(at('2027-12-31T23:30:00').mode).toBe('no-data');
+  });
+
+  it('keeps the times of the last published evening, although nothing comes after them', () => {
+    expect(at('2027-12-31T19:00:00')).toMatchObject({ mode: 'vakit', target: { vakit: 'yatsi' } });
+    const evening = at('2027-12-31T23:30:00');
+    expect(evening.mode).toBe('ended');
+    expect(evening.target).toBeUndefined();
+    expect(evening.times?.aksam).toBe(1072);
   });
 
   it('has a target in the future for every hour of the published range', () => {

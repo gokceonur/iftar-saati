@@ -48,9 +48,9 @@ function noteFor(moment: Moment, minutes: number): string {
 
 function textsFor(moment: Moment, city: City, minutes: number): Texts {
   const { mode, target } = moment;
-  if (mode === 'no-data' || !target) {
+  if (!target) {
     return {
-      label: 'Bu tarih için yayımlanmış vakit yok',
+      label: mode === 'ended' ? 'Yayımlanmış son günün vakitleri doldu' : 'Bu tarih için yayımlanmış vakit yok',
       target: 'Yeni vakitler eklenince sayaç yeniden başlayacak.',
       note: 'O zamana kadar güncel saatler Diyanet\'in sitesinde.',
     };
@@ -109,8 +109,9 @@ export class Hero {
       ? `${formatDuration(minutesLeft)} · ${VAKIT_NAMES[moment.target.vakit]} · ${this.city.name}`
       : this.originalTitle;
 
-    for (const id of ['vakits', 'facts', 'open-table-mode', 'sun-path']) byId(id).hidden = !moment.times;
-    byId('official-link').hidden = Boolean(moment.times);
+    for (const id of ['vakits', 'facts', 'sun-path']) byId(id).hidden = !moment.times;
+    byId('open-table-mode').hidden = !moment.target;
+    byId('official-link').hidden = Boolean(moment.target);
     if (!moment.times) return;
     if (this.drawnDate !== moment.today) this.updateDay(moment, moment.times);
     this.paintSky(moment.times, minutes);

@@ -20,9 +20,10 @@ export interface Target {
  * - `iftar-now`: akşam has just begun on a day of fasting
  * - `imsak`: the night before a day of fasting, counting down to the end of sahur
  * - `vakit`: outside Ramadan, counting down to the next vakit
+ * - `ended`: the last published evening. The times of today are known, but no later ones
  * - `no-data`: the date is outside the published times
  */
-export type Mode = 'iftar' | 'iftar-now' | 'imsak' | 'vakit' | 'no-data';
+export type Mode = 'iftar' | 'iftar-now' | 'imsak' | 'vakit' | 'ended' | 'no-data';
 
 export interface Moment {
   mode: Mode;
@@ -63,7 +64,7 @@ export function currentMoment(data: CityTimes, months: HijriMonth[], nowMs: numb
 
   const nextVakit = VAKITLER.find((vakit) => nowBefore(vakit));
   const target = nextVakit ? targetOn(today, nextVakit) : nextImsak;
-  return target ? { ...base, mode: 'vakit', target } : { mode: 'no-data', today };
+  return target ? { ...base, mode: 'vakit', target } : { ...base, mode: 'ended' };
 }
 
 /** The vakit that is in effect right now. Before imsak it is still the yatsı of the day before. */
