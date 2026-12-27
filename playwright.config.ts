@@ -23,7 +23,8 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /layout|accessibility/ },
   ],
   webServer: {
-    command: `npm run preview -- --port ${PORT} --host 127.0.0.1`,
+    // --ignore-lock keeps the server in the foreground, so Playwright can stop it.
+    command: `npm run preview -- --port ${PORT} --host 127.0.0.1 --ignore-lock`,
     url: `http://127.0.0.1:${PORT}/istanbul`,
     reuseExistingServer: false,
   },

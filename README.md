@@ -6,7 +6,7 @@ Site tamamen static. Astro her il için bir HTML sayfası üretir, GitHub Pages 
 
 ## Komutlar
 
-Node.js 22.18 ya da üstü gerekir.
+Node.js 22.23.4 ya da üstü gerekir.
 
 | Komut | Ne yapar |
 | :-- | :-- |
