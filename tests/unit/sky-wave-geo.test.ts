@@ -5,7 +5,8 @@ import { cities } from '../../src/data/cities.ts';
 import { MAP_HEIGHT, MAP_WIDTH, nearestCity, toMapPoint } from '../../src/lib/geo.ts';
 import { mix, moonPath, skyColors, sunHeight } from '../../src/lib/sky.ts';
 import { dayTimes } from '../../src/lib/times.ts';
-import { currentWave, waveStatus, type CountryTimes } from '../../src/lib/wave.ts';
+import { searchCities } from '../../src/lib/search.ts';
+import { currentWave, waveSentence, waveStatus, type CountryTimes } from '../../src/lib/wave.ts';
 
 const load = (slug: string) => JSON.parse(readFileSync(join(import.meta.dirname, `../../src/data/times/${slug}.json`), 'utf8'));
 
@@ -71,6 +72,36 @@ describe('iftar wave', () => {
     expect(waveStatus([1060, 1100, 1100], 1059)).toEqual({ done: 0, nextTime: 1060, next: [0] });
     expect(waveStatus([1060, 1100, 1100], 1060)).toEqual({ done: 1, nextTime: 1100, next: [1, 2] });
     expect(waveStatus([1060, 1100, 1100], 1100)).toEqual({ done: 3, next: [] });
+  });
+});
+
+describe('wave sentence', () => {
+  it('describes the start, the middle and the end', () => {
+    expect(waveSentence({ done: 0, nextTime: 1060, next: [0] }, 'aksam', true, ['Iğdır'])).toBe('İlk sırada 17:40 ile Iğdır. Vakit doğudan batıya ilerliyor.');
+    expect(waveSentence({ done: 34, nextTime: 1092, next: [5, 6, 7] }, 'aksam', true, ['Ankara', 'Bartın', 'Bolu'])).toBe('34 ilde iftar açıldı. Sırada 18:12 ile Ankara ve 2 il daha.');
+    expect(waveSentence({ done: 81, next: [] }, 'aksam', false, [])).toBe('81 ilin tamamında akşam oldu.');
+    expect(waveSentence({ done: 2, nextTime: 330, next: [0] }, 'imsak', false, ['Van'])).toBe('2 ilde imsak girdi. Sırada 05:30 ile Van.');
+  });
+});
+
+describe('city search', () => {
+  const names = (query: string) => searchCities(query).map((city) => city.name);
+
+  it('accepts Turkish letters, plain letters and plate codes', () => {
+    expect(names('şanlı')).toEqual(['Şanlıurfa']);
+    expect(names('SANLI')).toEqual(['Şanlıurfa']);
+    expect(names('ığ')).toEqual(names('ig'));
+    expect(names('6')).toEqual(['Ankara']);
+    expect(names('06')).toEqual(['Ankara']);
+    expect(names('82')).toEqual([]);
+  });
+
+  it('puts names that start with the query first, in Turkish order', () => {
+    expect(names('van')).toEqual(['Van']);
+    expect(names('ka').slice(0, 2)).toEqual(['Kahramanmaraş', 'Karabük']);
+    expect(names('ka').indexOf('Ankara')).toBeGreaterThan(names('ka').indexOf('Kayseri'));
+    expect(names('')).toHaveLength(81);
+    expect(names('').indexOf('Çanakkale')).toBe(names('').indexOf('Bursa') + 1);
   });
 });
 

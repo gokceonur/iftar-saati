@@ -1,6 +1,6 @@
 import { cities } from '../data/cities.ts';
-import { searchKey } from '../lib/format.ts';
 import { nearestCity, toMapPoint } from '../lib/geo.ts';
+import { searchCities } from '../lib/search.ts';
 import type { City } from '../lib/types.ts';
 import { byId, setupDialog, toast } from './dom.ts';
 import { saveCity, savedCity } from './store.ts';
@@ -8,22 +8,9 @@ import { saveCity, savedCity } from './store.ts';
 /** Someone this close to a provincial centre is in Türkiye, even if the simplified border says otherwise. */
 const NEAR_CITY_KM = 40;
 
-const entries = [...cities]
-  .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
-  .map((city) => ({ city, key: searchKey(city.name) }));
-
-/** Matches a plate code, or the start of a name before the middle of a name. */
-export function searchCities(query: string): City[] {
-  const key = searchKey(query);
-  if (/^\d+$/.test(key)) return entries.filter(({ city }) => city.plate === Number(key)).map(({ city }) => city);
-  const starts = entries.filter((entry) => entry.key.startsWith(key));
-  const contains = entries.filter((entry) => !entry.key.startsWith(key) && entry.key.includes(key));
-  return [...starts, ...contains].map(({ city }) => city);
-}
-
 function cityAt(lat: number, lng: number): City | undefined {
-  const point = new DOMPoint();
-  Object.assign(point, toMapPoint(lat, lng));
+  const { x, y } = toMapPoint(lat, lng);
+  const point = new DOMPoint(x, y);
   const province = [...document.querySelectorAll<SVGPathElement>('.province')].find((path) => path.isPointInFill(point));
   if (province) return cities[Number(province.dataset.plate) - 1];
   const { city, km } = nearestCity(cities, lat, lng);

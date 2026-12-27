@@ -47,7 +47,7 @@ function noteFor(moment: Moment, minutes: number): string {
 }
 
 function textsFor(moment: Moment, city: City, minutes: number): Texts {
-  const { mode, target, today } = moment;
+  const { mode, target } = moment;
   if (mode === 'no-data' || !target) {
     return {
       label: 'Bu tarih için yayımlanmış vakit yok',
@@ -63,7 +63,7 @@ function textsFor(moment: Moment, city: City, minutes: number): Texts {
     case 'iftar-now':
       return { label: `${locative(city.name)} iftar vakti girdi`, target: `İftar ${time}`, note: note || 'Allah kabul etsin.', greeting: 'Hayırlı iftarlar' };
     case 'imsak':
-      return { label: 'İmsaka kalan süre', target: `${target.date === today ? 'Sahur' : 'Yarın sahur'} için son vakit ${time}`, note };
+      return { label: 'İmsaka kalan süre', target: `Sahur bitişi ${time}`, note };
     default:
       return { label: TIME_LEFT_UNTIL[target.vakit], target: `${VAKIT_NAMES[target.vakit]} ${time}`, note };
   }
@@ -189,7 +189,9 @@ export class Hero {
     if (bayram) return ['Bugün bayram', bayram, 'Mübarek olsun'];
     if (ramadan && today < ramadan.start) {
       const days = daysBetween(today, ramadan.start);
-      return ["Ramazan'a", days === 1 ? 'yarın' : `${days} gün`, formatDate(ramadan.start, 'day')];
+      return days === 1
+        ? [`Ramazan ${ramadan.gregorianYear}`, 'Yarın başlıyor', formatDate(ramadan.start, 'day')]
+        : ["Ramazan'a", `${days} gün`, formatDate(ramadan.start, 'day')];
     }
     const estimate = estimateNextRamadan(months);
     return ['Sonraki Ramazan', formatDate(estimate, 'month'), `yaklaşık ${daysBetween(today, estimate)} gün sonra`];

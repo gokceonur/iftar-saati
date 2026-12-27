@@ -58,6 +58,6 @@ dialog[open] { animation: rise var(--slow) var(--ease); }
 .table-mode header, .table-mode footer { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s4) var(--gutter); }
 .table-mode .center { display: grid; place-content: center; justify-items: center; gap: var(--s4); padding-inline: var(--s4); text-align: center; }
 .table-mode .label { font-size: clamp(1.25rem, 3.4vw, 2.5rem); }
-.table-mode .count { margin: 0; font-size: min(23vw, 46dvh); font-stretch: 82%; }
+.table-mode .count { margin: 0; font-size: min(27vw, 52dvh); font-stretch: 82%; }
 .table-mode .greeting { font-size: min(13vw, 30dvh); }
 .table-mode footer { flex-wrap: wrap; font-size: 0.875rem; }

@@ -21,7 +21,7 @@ test('in Ramadan it reaches iftar, celebrates, then counts down to imsak', async
   await expect(page.locator('#greeting')).toHaveText('Hayırlı iftarlar');
   await page.clock.runFor(10 * 60_000);
   await expect(page.locator(label)).toHaveText('İmsaka kalan süre');
-  await expect(page.locator('#count-target')).toHaveText('Yarın sahur için son vakit 06:34');
+  await expect(page.locator('#count-target')).toHaveText('Sahur bitişi 06:34');
   await expect(page.locator('#greeting')).toBeHidden();
 });
 
@@ -53,7 +53,7 @@ test.describe('visitors abroad', () => {
 
   test('see Türkiye time and the right day', async ({ page }) => {
     await openAt(page, '/istanbul', '2027-02-20T20:00:00');
-    await expect(page.locator('#count-target')).toHaveText('Yarın sahur için son vakit 06:19');
+    await expect(page.locator('#count-target')).toHaveText('Sahur bitişi 06:19');
     await expect(page.locator('#today-date')).toHaveText('20 Şubat Cumartesi');
     await expect(page.locator('#hero-note')).toHaveText('Bütün saatler Türkiye saatidir.');
   });
