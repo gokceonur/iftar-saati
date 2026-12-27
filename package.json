@@ -6,13 +6,23 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "fetch-data": "npx tsx scripts/fetch-data.ts",
-    "astro": "astro"
+    "check": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "fetch-data": "node scripts/fetch-data.ts"
   },
   "dependencies": {
     "astro": "^5.17.1"
   },
   "devDependencies": {
-    "tsx": "^4.7.0"
-  }
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "private": true
 }
