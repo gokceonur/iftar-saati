@@ -15,12 +15,12 @@ export interface CountryTimes {
   days: string[];
 }
 
-export interface CountryDay {
+interface CountryDay {
   imsak: number[];
   aksam: number[];
 }
 
-export function countryDay(data: CountryTimes, date: string): CountryDay | undefined {
+function countryDay(data: CountryTimes, date: string): CountryDay | undefined {
   const packed = data.days[daysBetween(data.from, date)];
   if (!packed) return undefined;
   const values = Array.from({ length: packed.length / 4 }, (_, i) => readMinutes(packed, i));

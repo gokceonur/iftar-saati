@@ -4,7 +4,7 @@ import { VAKITLER, dayTimes, type DayTimes, type Vakit } from './times.ts';
 import type { CityTimes, HijriMonth } from './types.ts';
 
 /** How long the page celebrates iftar before it starts to count down to imsak. */
-export const IFTAR_MOMENT_MINUTES = 10;
+const IFTAR_MOMENT_MINUTES = 10;
 
 export interface Target {
   vakit: Vakit;

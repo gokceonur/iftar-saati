@@ -171,6 +171,8 @@ export class Hero {
     const length = times.aksam - times.imsak;
     const yesterday = dayTimes(this.data, addDays(today, -1));
     const change = yesterday && length - (yesterday.aksam - yesterday.imsak);
+    // Nobody fasts on a bayram, so the page must not call it a fast.
+    setText(byId('fast-label'), moment.bayram ? 'İmsaktan akşama' : 'Oruç süresi');
     setText(byId('fast-length'), formatDuration(length));
     setText(byId('fast-change'), change === undefined ? '' : change === 0 ? 'dünle aynı' : `dünden ${Math.abs(change)} dk ${change > 0 ? 'uzun' : 'kısa'}`);
 
@@ -186,7 +188,10 @@ export class Hero {
       const left = ramadan.length - ramadanDay;
       return [`Ramazan ${ramadan.gregorianYear}`, `${ramadanDay}. gün`, left > 0 ? `${left} gün kaldı` : 'son gün'];
     }
-    if (bayram) return ['Bugün bayram', bayram, 'Mübarek olsun'];
+    if (bayram) {
+      const hijri = hijriDate(months, today)!;
+      return ['Bugün', bayram, `${hijri.day - (hijri.month === 12 ? 9 : 0)}. gün`];
+    }
     if (ramadan && today < ramadan.start) {
       const days = daysBetween(today, ramadan.start);
       return days === 1

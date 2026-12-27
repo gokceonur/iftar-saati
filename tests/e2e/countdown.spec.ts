@@ -29,6 +29,8 @@ test('the first day of the bayram is not a day of fasting', async ({ page }) => 
   await openAt(page, '/istanbul', '2027-03-09T12:00:00');
   await expect(page.locator(label)).toHaveText('Öğle ezanına kalan süre');
   await expect(page.locator('#hero-note')).toHaveText('Ramazan Bayramınız mübarek olsun.');
+  await expect(page.locator('#season-detail')).toHaveText('1. gün');
+  await expect(page.locator('.facts')).not.toContainText('Oruç');
   await expect(page.locator('#table-title')).toHaveText('Mart 2027 vakitleri');
 });
 

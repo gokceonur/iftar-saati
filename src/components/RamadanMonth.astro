@@ -15,7 +15,7 @@ const mondayFirst = (date: string) => ((weekday(date) + 6) % 7) + 1;
     <div class="section-head">
       <h2>Ramazan {ramadan.gregorianYear}</h2>
       <p class="lead">
-        {formatDate(ramadan.start, 'day')} günü başlıyor, {formatDate(ramadan.end, 'day')} günü bitiyor. {ramadan.length} gün oruç.
+        İlk oruç {formatDate(ramadan.start, 'day')}, son oruç {formatDate(ramadan.end, 'day')}. Toplam {ramadan.length} gün.
       </p>
     </div>
     <div class="ramadan-grid">
