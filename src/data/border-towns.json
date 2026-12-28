@@ -1,0 +1,22 @@
+[
+  {"name":"Hamamözü","plate":5,"lat":40.783,"lng":35.033},
+  {"name":"Altınyayla","plate":15,"lat":37,"lng":29.55},
+  {"name":"Süloğlu","plate":22,"lat":41.767,"lng":26.917},
+  {"name":"Alacakaya","plate":23,"lat":38.45,"lng":39.867},
+  {"name":"Han","plate":26,"lat":39.169,"lng":30.867},
+  {"name":"İnönü","plate":26,"lat":39.825,"lng":30.161},
+  {"name":"Pendik","plate":34,"lat":40.911,"lng":29.296},
+  {"name":"Tuzla","plate":34,"lat":40.882,"lng":29.347},
+  {"name":"Tuzla","plate":34,"lat":40.816,"lng":29.301},
+  {"name":"Pehlivanköy","plate":39,"lat":41.348,"lng":26.92},
+  {"name":"Derinkuyu","plate":50,"lat":38.346,"lng":34.738},
+  {"name":"Derinkuyu","plate":50,"lat":38.367,"lng":34.733},
+  {"name":"Kaynarca","plate":54,"lat":41.041,"lng":30.296},
+  {"name":"Gemerek","plate":58,"lat":39.183,"lng":36.067},
+  {"name":"Gemerek","plate":58,"lat":39.194,"lng":36.078},
+  {"name":"Bahçesaray","plate":65,"lat":38.126,"lng":42.805},
+  {"name":"Ağaçören","plate":68,"lat":38.873,"lng":33.914},
+  {"name":"Sarıyahşi","plate":68,"lat":38.983,"lng":33.85},
+  {"name":"Altınova","plate":77,"lat":40.683,"lng":29.517},
+  {"name":"Altınova","plate":77,"lat":40.705,"lng":29.516}
+]

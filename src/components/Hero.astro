@@ -1,0 +1,104 @@
+---
+import { VAKITLER } from '../lib/times.ts';
+import type { City } from '../lib/types.ts';
+import { VAKIT_NAMES } from '../lib/names.ts';
+import Icon from './Icon.astro';
+import Moon from './Moon.astro';
+
+interface Props {
+  city: City;
+}
+const { city } = Astro.props;
+
+// A seeded generator: Math.random would change every page on every build.
+let seed = 1448;
+const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 90 }, () => ({ x: random() * 1440, y: random() * 480, r: 0.5 + random() ** 3 * 1.1, opacity: 0.35 + random() * 0.6 }));
+---
+
+<section class="hero" id="hero" data-mode="loading" aria-label={`${city.name} geri sayım`}>
+  <div class="sky">
+  <svg class="stars" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    {stars.map((s) => <circle cx={s.x.toFixed(0)} cy={s.y.toFixed(0)} r={s.r.toFixed(1)} fill="#fff" opacity={s.opacity.toFixed(2)} />)}
+  </svg>
+
+  <header class="wrap bar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M17.5 3.6a10.6 10.6 0 1 0 4.9 14.9A8.8 8.8 0 0 1 17.5 3.6Z"></path></svg>
+      İftar Saati
+    </a>
+    <div class="bar-actions">
+      <button class="button glass" type="button" id="open-picker" aria-haspopup="dialog">
+        <Icon name="pin" /> İl seç
+      </button>
+      <button class="button glass icon-only" type="button" id="theme-toggle" aria-label="Tema: otomatik">
+        <Icon name="auto" /><Icon name="light" /><Icon name="dark" />
+      </button>
+    </div>
+  </header>
+
+  <div class="wrap hero-main">
+    <div>
+      <h1 class="hero-title">
+        {city.name} iftar saati
+        <button class="button glass default-city" type="button" id="make-default" hidden>Varsayılan ilim yap</button>
+      </h1>
+      <p class="count-label" id="count-label" aria-live="polite">Geri sayım hazırlanıyor</p>
+      <p class="count" id="count" role="timer">
+        <span data-part="hours">0</span><span class="colon">:</span><span data-part="minutes">00</span><span class="colon">:</span><span class="seconds" data-part="seconds">00</span>
+      </p>
+      <p class="greeting" id="greeting" hidden></p>
+      <div class="count-foot">
+        <div>
+          <p class="count-target" id="count-target">&nbsp;</p>
+          <p class="hero-note" id="hero-note"></p>
+        </div>
+        <button class="button glass" type="button" id="open-table-mode"><Icon name="expand" /> Sofra modu</button>
+        <a class="button glass" id="official-link" href={`https://namazvakitleri.diyanet.gov.tr/tr-TR/${city.id}`} rel="noopener" hidden>Diyanet'in {city.name} sayfası</a>
+      </div>
+      <p class="no-js-note">Canlı geri sayım için JavaScript gerekiyor. Ramazan imsakiyesi aşağıda.</p>
+    </div>
+
+    <dl class="facts" id="facts">
+      <div class="fact">
+        <dt id="season-label">Ramazan</dt>
+        <dd id="season-value">&nbsp;</dd>
+        <dd class="detail" id="season-detail">&nbsp;</dd>
+      </div>
+      <div class="fact">
+        <dt>Tarih</dt>
+        <dd id="today-date">&nbsp;</dd>
+        <dd class="detail fact-hijri"><Moon day={1} /><span id="today-hijri">&nbsp;</span></dd>
+      </div>
+      <div class="fact">
+        <dt id="fast-label">Oruç süresi</dt>
+        <dd id="fast-length">&nbsp;</dd>
+        <dd class="detail" id="fast-change">&nbsp;</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="sun-path" aria-hidden="true" id="sun-path">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="path-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100">
+          <stop offset="0.5" stop-color="#fff" stop-opacity="0.7"></stop>
+          <stop offset="0.5" stop-color="var(--ink-soft)" stop-opacity="0.45"></stop>
+        </linearGradient>
+      </defs>
+      <path id="sun-curve" stroke="url(#path-ink)"></path>
+    </svg>
+  </div>
+  </div>
+
+  <div class="wrap vakits" id="vakits">
+    <ol aria-label="Bugünün vakitleri">
+      {VAKITLER.map((vakit) => (
+        <li class="vakit" data-vakit={vakit}>
+          <span class="name">{VAKIT_NAMES[vakit]}</span>
+          <span class="time num">--:--</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

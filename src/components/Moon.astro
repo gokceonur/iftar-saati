@@ -1,0 +1,12 @@
+---
+import { moonPath } from '../lib/sky.ts';
+
+interface Props {
+  day: number;
+}
+---
+
+<svg class="moon" viewBox="-10 -10 20 20" aria-hidden="true">
+  <circle class="disc" r="10"></circle>
+  <path class="lit" d={moonPath(Astro.props.day, 10)}></path>
+</svg>

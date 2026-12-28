@@ -1,0 +1,54 @@
+---
+import { locative } from '../lib/format.ts';
+import { VAKIT_NAMES } from '../lib/names.ts';
+import { cityTimes, ramadan } from '../lib/site.ts';
+import { ramadanRows } from '../lib/timetable.ts';
+import { VAKITLER } from '../lib/times.ts';
+import type { City } from '../lib/types.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  city: City;
+}
+const { city } = Astro.props;
+const title = `Ramazan ${ramadan.gregorianYear} imsakiyesi`;
+---
+
+<section class="section print-area" id="imsakiye">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><span class="print-only">{city.name} </span><span id="table-title">{title}</span></h2>
+      <p class="lead no-print">{locative(city.name)} imsak, iftar ve namaz vakitleri. Kaynak: Diyanet İşleri Başkanlığı.</p>
+    </div>
+
+    <div class="table-tools">
+      <div class="tool-group">
+        <div class="segmented" role="group" aria-label="Tablo">
+          <button type="button" id="show-ramadan" aria-pressed="true">Ramazan</button>
+          <button type="button" id="show-month" aria-pressed="false">Aylık</button>
+        </div>
+        <div class="tool-group" id="month-nav" hidden>
+          <button class="button icon-only" type="button" id="month-previous" aria-label="Önceki ay"><Icon name="previous" /></button>
+          <span class="month-name" id="month-name" aria-live="polite"></span>
+          <button class="button icon-only" type="button" id="month-next" aria-label="Sonraki ay"><Icon name="next" /></button>
+        </div>
+      </div>
+      <div class="tool-group">
+        <button class="button primary" type="button" id="open-calendar" aria-haspopup="dialog"><Icon name="calendar" /><span>Takvime ekle</span></button>
+        <button class="button compact" type="button" id="print"><Icon name="print" /><span>Yazdır</span></button>
+        <button class="button compact" type="button" id="share"><Icon name="share" /><span>Paylaş</span></button>
+      </div>
+    </div>
+
+    <table class="timetable" aria-describedby="table-title">
+      <thead>
+        <tr>
+          <th scope="col">Gün</th>
+          {VAKITLER.map((vakit) => <th scope="col">{vakit === 'aksam' ? <span id="aksam-heading">İftar</span> : VAKIT_NAMES[vakit]}</th>)}
+        </tr>
+      </thead>
+      <tbody id="table-body" set:html={ramadanRows(cityTimes(city), ramadan)} />
+    </table>
+    <p class="print-only">Kaynak: Diyanet İşleri Başkanlığı. iftarsaati.gokceonur.com/{city.slug}</p>
+  </div>
+</section>

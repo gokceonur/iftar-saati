@@ -1,0 +1,137 @@
+/* The sky. Its three colours and the position of the sun come from src/client/hero.ts. */
+
+.hero {
+  /* Full height of the drawing. The horizon is in the middle of it. */
+  --path-height: clamp(190px, 42svh, 370px);
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 880px);
+}
+.sky {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  /* Room for the highest sun of the year, so it never touches the text. */
+  padding-bottom: calc(var(--path-height) * 0.47);
+  color: #fff;
+  /* White text needs contrast, so the bright part of the sky starts below the text. */
+  background: linear-gradient(
+    var(--sky-top),
+    var(--sky-middle) calc(100% - var(--path-height) * 0.5),
+    var(--sky-low)
+  );
+}
+.sky :focus-visible { outline-color: #fff; }
+/* Without JavaScript the page is a plain timetable with links to the cities. */
+.no-js .hero { min-height: 0; }
+.no-js :is(.sun-path, .count, .count-label, .count-foot, .facts, .vakits, .bar-actions, .holy, .table-tools, .wave-list, #wave-status) { display: none; }
+.no-js .sky { padding-bottom: var(--s7); }
+:root:not(.no-js) .no-js-note { display: none; }
+.no-js-note { margin-top: var(--s4); }
+
+/* Header */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding-block: var(--s4); }
+.brand { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-size: var(--t-lead); font-weight: 640; text-decoration: none; letter-spacing: -0.01em; }
+.brand svg { width: 26px; height: 26px; fill: var(--gold); }
+.bar-actions { display: flex; gap: var(--s2); }
+.glass {
+  color: #fff;
+  background: rgb(8 14 34 / 0.34);
+  border-color: rgb(255 255 255 / 0.24);
+}
+
+/* Countdown and facts */
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s5) var(--s8);
+  align-items: end;
+  padding-top: clamp(var(--s4), 3vh, var(--s7));
+}
+.hero-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); font-size: var(--t-title); }
+.default-city { min-height: 32px; padding-inline: var(--s3); font-size: var(--t-small); letter-spacing: 0; }
+.count-label { margin-top: var(--s5); font-size: var(--t-lead); }
+.count {
+  display: flex;
+  margin-left: -0.03em;
+  font-size: var(--t-count);
+  font-stretch: 88%;
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.count .colon { font-weight: 260; opacity: 0.7; transform: translateY(-0.07em); }
+.count .seconds { font-weight: 260; }
+.count-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); max-width: 620px; min-height: 58px; margin-top: var(--s4); }
+.count-target { font-size: var(--t-lead); font-weight: 560; font-variant-numeric: tabular-nums; }
+.hero-note { max-width: 44ch; }
+.hero-note:empty { display: none; }
+
+.count { transition: opacity var(--slow); }
+[data-mode='loading'] :is(.count, .vakit .time) { opacity: 0.3; }
+
+/* The minutes after iftar */
+.greeting { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 640; line-height: 0.96; letter-spacing: -0.03em; }
+:is([data-mode='iftar-now'], [data-mode='ended'], [data-mode='no-data']) .count { display: none; }
+.hero[data-mode='no-data'] { min-height: 0; }
+[data-mode='no-data'] .sky { padding-bottom: var(--s8); }
+
+.facts { display: grid; gap: var(--s4); min-width: 232px; padding-bottom: var(--s1); }
+.fact dt { font-size: var(--t-small); }
+.fact dd { font-size: var(--t-lead); font-weight: 560; }
+.fact .detail { display: block; font-size: var(--t-small); font-weight: 400; }
+.fact .fact-hijri { display: flex; align-items: center; gap: var(--s2); }
+.moon { width: 18px; height: 18px; flex: none; }
+.moon .disc { fill: rgb(255 255 255 / 0.2); }
+.moon .lit { fill: #fff3d9; }
+
+/* Path of the sun */
+.sun-path { position: absolute; inset-inline: 0; bottom: calc(var(--path-height) / -2); height: var(--path-height); overflow-x: clip; pointer-events: none; }
+.sun-path svg { width: 100%; height: 100%; overflow: visible; }
+.sun-path path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.sun-dot, .vakit-dot { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+.vakit-dot { width: 9px; height: 9px; background: #fff; border: 1.5px solid rgb(16 26 56 / 0.55); }
+.vakit-dot.below { background: var(--ink-soft); border-color: var(--bg); }
+.sun-dot {
+  width: 26px;
+  height: 26px;
+  background: #fff6de;
+  box-shadow: 0 0 0 7px rgb(255 226 160 / 0.22), 0 0 52px 18px rgb(255 206 120 / 0.5);
+}
+.sun-dot.below { width: 14px; height: 14px; background: var(--bg); border: 3px solid var(--ink-soft); box-shadow: none; }
+
+.stars { position: absolute; inset: 0; width: 100%; height: 90%; opacity: var(--stars, 0); transition: opacity 1s; pointer-events: none; }
+.sky > .wrap { position: relative; }
+
+/* The six vakits stand on the ground */
+.vakits { position: relative; padding-top: calc(var(--path-height) * 0.4); padding-bottom: var(--s5); }
+.vakits ol { margin-inline: calc(-1 * var(--s4)); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.vakit { position: relative; display: grid; gap: 2px; padding: var(--s3) var(--s4); border-radius: var(--radius); }
+.vakit .name { font-size: var(--t-small); color: var(--ink-soft); }
+.vakit .time { font-size: clamp(1.0625rem, 0.7rem + 1.5vw, 1.75rem); font-weight: 560; font-stretch: 92%; line-height: 1.15; }
+.vakit.past .time { color: var(--ink-soft); font-weight: 420; }
+.vakit.next { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.vakit.next .name { color: var(--ink); }
+.vakit.next[data-vakit='aksam'] { background: var(--gold); box-shadow: none; }
+.vakit.next[data-vakit='aksam'] :is(.name, .time) { color: var(--on-gold); }
+
+@media (max-width: 860px) {
+  .hero-main { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .facts { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--s3); max-width: 620px; min-width: 0; }
+  .fact dd { font-size: var(--t-body); line-height: 1.3; }
+  .hero { --path-height: clamp(150px, 27svh, 240px); }
+}
+
+@media (max-width: 640px) {
+  .hero { min-height: min(100svh, 800px); }
+  .vakits { padding-inline: var(--s2); padding-bottom: var(--s4); }
+  .vakits ol { margin-inline: 0; }
+  .vakit { padding: var(--s2) 0; justify-items: center; }
+  .vakit .time { font-stretch: 82%; }
+  .count { font-stretch: 78%; }
+  .facts { font-stretch: 82%; }
+  .count-label { margin-top: var(--s4); }
+}

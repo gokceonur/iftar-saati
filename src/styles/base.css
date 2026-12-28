@@ -1,0 +1,185 @@
+/* Design tokens, reset and shared elements. */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo-tr.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour roles. Gold means iftar, or the selected item. It is never decoration. */
+  --bg: light-dark(#f3f5fa, #0d1220);
+  --surface: light-dark(#ffffff, #151b2d);
+  --surface-raised: light-dark(#e8ecf5, #1f2740);
+  --ink: light-dark(#121a2e, #eef0f6);
+  --ink-soft: light-dark(#4b556d, #a8b1c8);
+  --line: light-dark(#d3d9e6, #29314b);
+  --gold: #d4a762;
+  --gold-ink: light-dark(#7d4f06, #e3ba7b);
+  --gold-wash: light-dark(#f7ebd6, #2c2619);
+  --on-gold: #1d1404;
+  --danger-ink: light-dark(#a3241d, #ff9d94);
+
+  --map-early: light-dark(#a9b8d6, #3d4c76);
+  --map-late: light-dark(#ccd5e7, #222c48);
+
+  /* The sky of the current minute, set by src/client/hero.ts. A script in the head sets a first guess. */
+  --sky-top: #070b1a;
+  --sky-middle: #0c1430;
+  --sky-low: #18224a;
+
+  /* Spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  --s9: 104px;
+
+  /* Type scale */
+  --t-small: 0.8125rem;
+  --t-body: 1rem;
+  --t-lead: 1.1875rem;
+  --t-title: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --t-count: clamp(4.5rem, 19.5vw, 12rem);
+
+  --radius: 12px;
+  --radius-small: 8px;
+  --pill: 999px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --slow: 420ms;
+
+  --gutter: clamp(16px, 4vw, 40px);
+  --page: 1160px;
+  /* On a phone held sideways the text stays clear of the camera. */
+  --edge-left: max(var(--gutter), env(safe-area-inset-left));
+  --edge-right: max(var(--gutter), env(safe-area-inset-right));
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--s5);
+}
+
+body {
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { line-height: 1.12; font-weight: 640; text-wrap: balance; letter-spacing: -0.012em; }
+h2 { font-size: var(--t-title); }
+p { text-wrap: pretty; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+svg { display: block; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--gold-ink);
+  outline-offset: 3px;
+  border-radius: var(--radius-small);
+}
+
+.wrap { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--edge-left) var(--edge-right); }
+.section { padding-block: var(--s8); }
+.section + .section { border-top: 1px solid var(--line); }
+.section-head { display: grid; gap: var(--s2); margin-bottom: var(--s6); }
+.lead { font-size: var(--t-lead); color: var(--ink-soft); max-width: 68ch; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: var(--s2);
+  left: var(--s2);
+  padding: var(--s3) var(--s4);
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius-small);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: 0 var(--s4);
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  transition: background var(--fast), border-color var(--fast);
+}
+.button:active { transform: scale(0.98); }
+.button.primary { color: var(--on-gold); background: var(--gold); border-color: var(--gold); }
+.button.icon-only { width: 44px; padding: 0; }
+.button:disabled { opacity: 0.55; cursor: default; }
+/* On touch screens a hover style would stay after the tap. */
+@media (hover: hover) {
+  .button:hover:enabled, a.button:hover { background: var(--surface-raised); border-color: var(--ink-soft); }
+  .button.primary:hover:enabled, a.button.primary:hover { background: color-mix(in oklab, var(--gold), white 18%); }
+  .button.glass:hover:enabled, a.button.glass:hover { background: rgb(8 14 34 / 0.58); border-color: rgb(255 255 255 / 0.55); }
+}
+
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: calc(var(--s5) + env(safe-area-inset-bottom));
+  padding: var(--s3) var(--s5);
+  color: var(--bg);
+  background: var(--ink);
+  border-radius: var(--pill);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity var(--fast), transform var(--slow) var(--ease);
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 640px) {
+  .section { padding-block: var(--s7); }
+  .section-head { margin-bottom: var(--s5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

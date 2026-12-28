@@ -1,0 +1,54 @@
+---
+import { citiesByName } from '../lib/site.ts';
+import type { City } from '../lib/types.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  city: City;
+}
+const { city } = Astro.props;
+
+const notes = [
+  {
+    question: 'Bu saatler nereden geliyor?',
+    answer: 'Diyanet İşleri Başkanlığının yayımladığı yıllık vakit tablosundan. Saatleri biz hesaplamıyoruz ve yuvarlamıyoruz. Hicri tarihler de aynı takvimden.',
+  },
+  {
+    question: 'İlçede yaşıyorum, saatler bana uyar mı?',
+    answer: 'Tablo il merkezi içindir. Merkezden uzak ilçelerde birkaç dakika fark olabilir. Orucunu açmadan önce ilçenin saatini Diyanet\'in sitesinden ya da ezandan kontrol et.',
+  },
+  {
+    question: 'İmsak ile sahur arasındaki fark ne?',
+    answer: 'Sahur, imsak vaktinden önce yenen yemektir. İmsak vakti girince oruç başlar. Ramazan gecelerinde sayaç imsak vaktine kalan süreyi gösterir.',
+  },
+  {
+    question: 'İnternet yokken çalışır mı?',
+    answer: 'Evet. Bir kez açtığın ilin sayfası telefonunda kalır. Tarayıcı menüsünden "Ana ekrana ekle" dersen uygulama gibi açılır.',
+  },
+];
+---
+
+<section class="section">
+  <div class="wrap notes">
+    <h2>Bilmen gerekenler</h2>
+    <div>
+      {notes.map(({ question, answer }) => (
+        <details>
+          <summary>{question}<Icon name="chevron" /></summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="iller">
+  <div class="wrap">
+    <div class="section-head"><h2>81 ilin iftar saatleri</h2></div>
+    <ul class="city-index" id="city-index">
+      {citiesByName.map((c) => (
+        <li><a href={`/${c.slug}`} data-plate={c.plate} aria-current={c === city ? 'page' : undefined}>{c.name}</a></li>
+      ))}
+    </ul>
+  </div>
+</section>

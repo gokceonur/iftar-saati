@@ -1,0 +1,92 @@
+/* The month as moons, the holy days, and the timetable. */
+
+.ramadan-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s7) var(--s8); align-items: start; }
+
+.moons { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s1); }
+.moons .weekday { padding-bottom: var(--s2); font-size: var(--t-small); text-align: center; color: var(--ink-soft); }
+.moon-day { display: grid; justify-items: center; gap: var(--s1); padding: var(--s3) 0 var(--s2); line-height: 1.2; text-decoration: none; border-radius: var(--radius); }
+.moon-day:hover { background: var(--surface); }
+.moon-day .moon { width: clamp(26px, 4.4vw, 40px); height: clamp(26px, 4.4vw, 40px); }
+.moon-day .disc { fill: light-dark(#3a4768, #27304c); }
+.moon-day .lit { fill: light-dark(#fff4d6, #d5dcec); stroke: light-dark(#b39c62, transparent); stroke-width: 0.5; }
+.moon-day .day { font-weight: 640; }
+.moon-day .date { font-size: var(--t-small); color: var(--ink-soft); white-space: nowrap; }
+.moon-day.past .moon { opacity: 0.45; }
+.moon-day.past .day { color: var(--ink-soft); font-weight: 420; }
+.moon-day.kadir :is(.day, .date) { color: var(--gold-ink); }
+.moon-day.today { background: var(--gold); }
+.moon-day.today :is(.day, .date) { color: var(--on-gold); }
+.moon-day.today .disc { fill: #6d4c17; }
+.moon-day.today .lit { fill: #fff8ea; }
+
+.holy h3 { margin-bottom: var(--s3); font-size: var(--t-lead); }
+.holy li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s4); padding-block: var(--s3); border-top: 1px solid var(--line); }
+.holy .name { font-weight: 560; }
+.holy .when { font-size: 0.875rem; color: var(--ink-soft); }
+.holy .left { grid-row: span 2; align-self: center; font-size: 0.875rem; }
+
+/* Timetable */
+.table-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
+.tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.segmented { display: inline-flex; padding: 3px; background: var(--surface-raised); border-radius: var(--pill); }
+.segmented button { min-height: 40px; padding: 0 var(--s4); font-weight: 560; color: var(--ink-soft); border-radius: var(--pill); }
+.segmented button[aria-pressed='true'] { color: var(--ink); background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); }
+.month-name { min-width: 9ch; text-align: center; font-weight: 560; }
+
+.timetable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.timetable caption { text-align: left; }
+.timetable th, .timetable td { padding: 11px var(--s2); text-align: right; border-top: 1px solid var(--line); }
+.timetable thead th { position: sticky; z-index: 1; top: 0; font-size: var(--t-small); font-weight: 560; color: var(--ink-soft); background: var(--bg); border-top: 0; box-shadow: 0 1px 0 var(--line); }
+.timetable :is(th, td):first-child { text-align: left; }
+.timetable tbody th { font-weight: 400; white-space: nowrap; }
+.timetable .day-number { display: inline-block; min-width: 2.2em; font-weight: 640; }
+.timetable .weekday { color: var(--ink-soft); }
+.timetable .tag { margin-left: var(--s2); padding: 2px 8px; font-size: var(--t-small); color: var(--gold-ink); background: var(--gold-wash); border-radius: var(--pill); }
+.timetable .key { font-weight: 640; }
+.timetable td.iftar { color: var(--gold-ink); }
+.timetable tbody tr { scroll-margin-top: 56px; }
+.timetable tbody tr:hover { background: var(--surface); }
+.timetable tr:target { background: var(--surface-raised); }
+.timetable tr.past { color: var(--ink-soft); }
+.timetable tr.past :is(.key, .day-number, .iftar) { font-weight: 420; color: inherit; }
+.timetable tr.today { background: var(--gold); }
+.timetable tr.today :is(th, td, .weekday, .iftar) { color: var(--on-gold); border-color: transparent; }
+.timetable tr.today th { border-radius: var(--radius-small) 0 0 var(--radius-small); }
+.timetable tr.today td:last-child { border-radius: 0 var(--radius-small) var(--radius-small) 0; }
+
+/* Notes and city index */
+.notes { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s5) var(--s8); }
+.notes details { border-top: 1px solid var(--line); }
+.notes details:last-child { border-bottom: 1px solid var(--line); }
+.notes summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 56px; padding-block: var(--s3); font-weight: 560; cursor: pointer; list-style: none; }
+.notes summary::-webkit-details-marker { display: none; }
+.notes summary .icon { transition: transform var(--fast); }
+.notes details[open] summary .icon { transform: rotate(180deg); }
+.notes details p { max-width: 62ch; padding-bottom: var(--s4); color: var(--ink-soft); }
+
+.city-index { columns: 5 150px; column-gap: var(--s5); }
+.city-index a { display: block; padding-block: 5px; text-decoration-color: transparent; text-underline-offset: 3px; }
+.city-index a:hover { text-decoration-color: currentColor; }
+.city-index [aria-current] { font-weight: 640; color: var(--gold-ink); }
+
+.footer { padding-block: var(--s6) var(--s7); font-size: 0.875rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s6); }
+
+@media (max-width: 860px) {
+  .ramadan-grid, .notes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .timetable { font-size: 0.875rem; font-stretch: 82%; }
+  .timetable th, .timetable td { padding: 10px 3px; }
+  .timetable thead th { font-size: 0.75rem; }
+  .timetable .day-number { min-width: 1.6em; }
+  .timetable .tag { display: block; width: fit-content; margin: 2px 0 0; }
+  .table-tools .compact { width: 44px; padding: 0; }
+  .table-tools .compact span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .moon-day .date { font-stretch: 78%; font-size: 0.75rem; }
+}
+@media (max-width: 380px) {
+  .timetable { font-size: 0.8125rem; font-stretch: 76%; }
+  .timetable .weekday { display: none; }
+}

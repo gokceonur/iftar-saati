@@ -1,0 +1,68 @@
+---
+import { ramadan } from '../lib/site.ts';
+import type { City } from '../lib/types.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  city: City;
+}
+const { city } = Astro.props;
+---
+
+<dialog class="sheet" id="picker" aria-labelledby="picker-title">
+  <div class="sheet-head">
+    <h2 id="picker-title">İl seç</h2>
+    <button class="button icon-only" type="button" data-close aria-label="Kapat"><Icon name="close" /></button>
+  </div>
+  <div class="picker-tools">
+    <div class="search">
+      <Icon name="search" />
+      <input id="picker-search" type="search" placeholder="İl adı ya da plaka" aria-label="İl adı ya da plaka" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+    </div>
+    <button class="button" type="button" id="locate"><Icon name="locate" /> Konumumu kullan</button>
+    <p class="picker-status" id="picker-status" role="status"></p>
+  </div>
+  <div class="sheet-body">
+    <ul class="picker-list" id="picker-list"></ul>
+    <p class="picker-empty" id="picker-empty" hidden>Bu adla bir il yok. İlçe adı yerine il adını yaz.</p>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="calendar" aria-labelledby="calendar-title">
+  <div class="sheet-head">
+    <h2 id="calendar-title">Takvime ekle</h2>
+    <button class="button icon-only" type="button" data-close aria-label="Kapat"><Icon name="close" /></button>
+  </div>
+  <div class="sheet-body">
+    <p>{city.name} için Ramazan {ramadan.gregorianYear} boyunca her günün vakti takvimine eklenir. Hatırlatmayı telefonun kendi takvimi yapar.</p>
+    <fieldset class="choice">
+      <legend class="sr-only">Hangi vakitler</legend>
+      <label><input type="radio" name="feed" value={`/takvim/${city.slug}-iftar.ics`} checked /><span>Yalnız iftar</span><small>15 dakika önce hatırlatır.</small></label>
+      <label><input type="radio" name="feed" value={`/takvim/${city.slug}.ics`} /><span>İftar ve imsak</span><small>İftardan 15, imsak vaktinden 45 dakika önce hatırlatır.</small></label>
+    </fieldset>
+    <div class="sheet-actions">
+      <a class="button primary" id="calendar-file" href={`/takvim/${city.slug}-iftar.ics`}>Takvim dosyasını aç</a>
+      <a class="button" id="calendar-google" href="https://calendar.google.com/" target="_blank" rel="noopener">Google Takvim'e ekle</a>
+    </div>
+    <p class="sheet-note">Google Takvim dosyadaki hatırlatmaları almaz. Orada bildirimi takvimin ayarlarından açman gerekir.</p>
+  </div>
+</dialog>
+
+<dialog class="table-mode" id="table-mode" aria-label="Sofra modu">
+  <header>
+    <span>{city.name}</span>
+    <button class="button glass" type="button" data-close><Icon name="close" /> Kapat</button>
+  </header>
+  <div class="center">
+    <p class="label" data-mirror="count-label" aria-live="polite"></p>
+    <p class="count" data-mirror="count" role="timer"></p>
+    <p class="greeting" data-mirror="greeting"></p>
+    <p class="label" data-mirror="count-target"></p>
+  </div>
+  <footer>
+    <button class="button glass" type="button" id="chime" aria-pressed="false"><Icon name="bell" /> <span>Vakit girince ses çal</span></button>
+    <span id="wake-status"></span>
+  </footer>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>

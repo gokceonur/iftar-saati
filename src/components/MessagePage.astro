@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { citiesByName } from '../lib/site.ts';
+
+interface Props {
+  title: string;
+  text: string;
+  retry?: boolean;
+  showCities?: boolean;
+}
+const { title, text, retry = false, showCities = false } = Astro.props;
+---
+
+<Layout title={`${title} | İftar Saati`} description={text}>
+  <main class="wrap section">
+    <div class="section-head">
+      <h1>{title}</h1>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="tool-group">
+      {retry && <button class="button primary" type="button" onclick="location.reload()">Yenile</button>}
+      <a class="button" href="/">Ana sayfaya dön</a>
+    </div>
+    {showCities && (
+      <ul class="city-index section">
+        {citiesByName.map((c) => <li><a href={`/${c.slug}`}>{c.name}</a></li>)}
+      </ul>
+    )}
+  </main>
+</Layout>
